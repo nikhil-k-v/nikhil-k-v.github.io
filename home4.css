@@ -280,3 +280,45 @@ body.home4 .scrollbar .tick { display: none; }
   body.home4 .track.is-settling { transition: none; }
   body.home4 .box.active .tb .see-more { animation: none; }
 }
+
+/* ---------------------------------------------------------------------
+   Ring cursor (home4.js adds .ring-cursor and puts has-ring on <body>
+   once a mouse has moved; without that class the system cursor stays)
+   --------------------------------------------------------------------- */
+html body.home4.has-ring,
+html body.home4.has-ring * { cursor: none !important; }
+
+.ring-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2147483647;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s linear;
+  will-change: transform;
+}
+.ring-cursor.is-on { opacity: 1; }
+.ring-cursor i {
+  position: absolute;
+  left: -11px;
+  top: -11px;
+  width: 22px;
+  height: 22px;
+  box-sizing: border-box;
+  border: 1.5px solid #eceff4;
+  border-radius: 50%;
+  background: rgba(236, 239, 244, 0.14);
+  box-shadow: 0 0 0 1px rgba(5, 18, 32, 0.45);      /* keeps it visible on light pictures */
+  transition:
+    transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.16s linear,
+    border-color 0.16s linear;
+}
+.ring-cursor.is-act i { transform: scale(1.55); background: rgba(236, 239, 244, 0.05); }
+.ring-cursor.is-down i { transform: scale(0.68); background: rgba(255, 107, 129, 0.85); border-color: #ff6b81; }
+body.is-dragging ~ .ring-cursor i,
+html:has(body.is-dragging) .ring-cursor i { transform: scale(1.35, 0.62); }
+@media (prefers-reduced-motion: reduce) { .ring-cursor i { transition: none; } }

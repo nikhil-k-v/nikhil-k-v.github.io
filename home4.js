@@ -249,3 +249,56 @@
     track.addEventListener('pointerdown', function () { if (scrollRaf) { cancelAnimationFrame(scrollRaf); scrollRaf = 0; } });
   }
 })();
+
+/* =====================================================================
+   The cursor: a ring drawn where the pointer is, in place of the system
+   arrow. It sits exactly on the pointer (moved in the pointermove handler,
+   no easing, so it never trails), shrinks and fills while a button is held,
+   widens while the strip is being dragged, and grows over things that do
+   something when clicked (links, buttons, the ruler).
+
+   Only for a mouse or trackpad. Touch, forced colours, and "more contrast"
+   keep the system's own cursor, and so does everything if this script
+   doesn't run: the arrow is only hidden by the class set here.
+   ===================================================================== */
+(function () {
+  'use strict';
+  if (!document.body.classList.contains('home4')) return;
+  var FINE = window.matchMedia('(hover: hover) and (pointer: fine)');
+  var PLAIN = window.matchMedia('(forced-colors: active), (prefers-contrast: more)');
+  if (!FINE.matches || PLAIN.matches) return;
+
+  var ring = document.createElement('div');
+  ring.className = 'ring-cursor';
+  ring.setAttribute('aria-hidden', 'true');
+  ring.appendChild(document.createElement('i'));
+  document.documentElement.appendChild(ring);
+
+  var ACTS = 'a[href], button, .handle, .tick, [role="link"]';
+  var shown = false;
+
+  function show(on) {
+    if (on === shown) return;
+    shown = on;
+    ring.classList.toggle('is-on', on);
+    document.body.classList.toggle('has-ring', on);
+  }
+
+  window.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch') { show(false); return; }
+    ring.style.transform = 'translate3d(' + e.clientX + 'px,' + e.clientY + 'px,0)';
+    var t = e.target;
+    var act = !!(t && t.closest && t.closest(ACTS)) && !document.body.classList.contains('is-dragging');
+    ring.classList.toggle('is-act', act);
+    show(true);
+  }, true);
+  window.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'touch') { show(false); return; }
+    ring.classList.add('is-down');
+  }, true);
+  function up() { ring.classList.remove('is-down'); }
+  window.addEventListener('pointerup', up, true);
+  window.addEventListener('pointercancel', up, true);
+  document.documentElement.addEventListener('pointerleave', function () { show(false); });
+  window.addEventListener('blur', function () { show(false); up(); });
+})();
