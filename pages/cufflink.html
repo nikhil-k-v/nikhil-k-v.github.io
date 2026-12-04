@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CUFF-LINK</title>
+  <meta name="description" content="Cuff-Link: a wrist-worn computer input device for people with limited hand mobility, built around an EMG sensor, an IMU and an ESP32-C3.">
+  <link rel="stylesheet" href="https://use.typekit.net/unj1kfg.css">
+  <link rel="stylesheet" href="page-styles.css">
+  <link rel="stylesheet" href="../about.css">
+  <link rel="stylesheet" href="genauto.css">
+  <link rel="stylesheet" href="project.css?v=4">
+</head>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZPCC960TZ2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  if (window.self === window.top) gtag('config', 'G-ZPCC960TZ2');
+</script>
+
+<body>
+  <script src="../loader.js?v=10" data-mode="page"></script>
+  <header></header>
+
+  <button id="back-to-home" onclick="window.location.href='/index.html'; event.stopPropagation();">BACK</button>
+
+  <main>
+    <div id="arm-anim-container" class="img-container" style="margin-top: 2rem !important;">
+      <h1 class="page-title">CUFF-LINK</h1>
+      <video class="anim" poster="../assets/anim/cufflinkanim-960.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source media="(max-width: 1100px)" src="../assets/anim/cufflinkanim-960.mp4" type="video/mp4"><source src="../assets/anim/cufflinkanim-1280.mp4" type="video/mp4"></video>
+    </div>
+
+    <section class="project-meta">
+      <div class="meta-box meta-timeframe">
+        <span class="meta-label">Timeframe</span>
+        <span class="meta-value">2023 – 2024</span>
+      </div>
+      <div class="meta-box meta-summary">
+        <span class="meta-label">Overview</span>
+        <span class="meta-value">EMG Sensor <em>/</em> IMU <em>/</em> ESP32-C3 <em>/</em> Bluetooth Low Energy <em>/</em> TPU Housing</span>
+      </div>
+      <div class="meta-box meta-affiliation">
+        <span class="meta-label">Affiliation</span>
+        <span class="meta-value">Senior Project <em>/</em> AMSE</span>
+      </div>
+      <div class="meta-box meta-status">
+        <span class="meta-label">Status</span>
+        <span class="meta-value">Presented May 2024</span>
+      </div>
+    </section>
+
+    <!-- media straight under the meta strip -->
+    <div class="pj-top">
+      <div class="cl-top">
+        <figure class="pj-tile clear" style="--ar:950/567"><img data-zoom src="../assets/web/img/cufflink-parts.png" alt="Render of the Cuff-Link with its parts labelled: three LEDs, three buttons, the ESP32-C3 dev board, IMU, speaker, Li-Po battery and Qi wireless charging receiver"></figure>
+        <figure class="pj-tile light" style="--ar:1400/1349"><img data-zoom src="../assets/web/img/cufflink-drawing.png" alt="Line drawing of the Cuff-Link: a curved cuff with the circuit board, LEDs and buttons on top"></figure>
+      </div>
+    </div>
+
+    <nav class="ga-nav" aria-label="Page sections">
+      <ol>
+        <li><a href="#overview"><span class="tick"></span><span class="label">Overview</span></a></li>
+        <li><a href="#design"><span class="tick"></span><span class="label">Design</span></a></li>
+        <li><a href="#testing"><span class="tick"></span><span class="label">Testing</span></a></li>
+        <li><a href="#cost"><span class="tick"></span><span class="label">Cost</span></a></li>
+      </ol>
+    </nav>
+
+    <div class="ga-night">
+
+      <!-- ================= OVERVIEW ================= -->
+      <section class="ga-sec" id="overview" data-open>
+        <h2 class="ga-h2"><span>Overview</span></h2>
+        <p>The Cuff-Link is a computer input device you wear on your wrist, made for people with limited hand mobility. It reads an EMG sensor and an IMU and connects over Bluetooth. We wanted it to be affordable and competitive with a mouse or trackpad.</p>
+        <p>It was our senior project, built by a team of four, and we presented it at the Academy Senior Showcase in May 2024. <a href="https://willcforte.com/robotics/cufflink/" target="_blank" rel="noopener">Will Forte</a>, one of my teammates, has our final slides on his site.</p>
+      </section>
+
+
+      <!-- ================= DESIGN ================= -->
+      <section class="ga-sec" id="design" data-open>
+        <h2 class="ga-h2"><span>Design</span></h2>
+        <p>The housing is printed in TPU and closes with Velcro straps. An ESP32-C3 dev board sits on top next to three buttons (power, stasis and mode) and three LEDs (power/charging, activated and signal). It runs off a 3.7 V 150 mAh Li-Po battery that charges through a Qi wireless receiver.</p>
+        <p>To put it on, you loosen the cuff, place it around your wrist and tighten the straps until the EMG sensor is flush with the skin. The power button connects it over Bluetooth, and the signal LED comes on when it's selected.</p>
+        <p>The design changed a lot along the way. We added a ring module to get more accurate IMU readings, reworked the Velcro and elastic for accessibility and electrode contact, and moved to Bluetooth Low Energy.</p>
+        <p>Instead of bulky cabling, we made our own multi-layer PCB out of copper and electrical tape. It sits under the ESP32 and flexes with the TPU housing.</p>
+      </section>
+
+
+      <!-- ================= TESTING ================= -->
+      <section class="ga-sec" id="testing" data-open>
+        <h2 class="ga-h2"><span>Testing</span></h2>
+        <p>We had testers use the Cuff-Link and a trackpad and compared them. In the IMU test, the mean difference (trackpad minus Cuff-Link) was 126.54 ms, and the top three testers were faster with the Cuff-Link. Testers rated comfort at 7.7 out of 10 (±1.2).</p>
+      </section>
+
+
+      <!-- ================= COST ================= -->
+      <section class="ga-sec" id="cost" data-open>
+        <h2 class="ga-h2"><span>Cost</span></h2>
+        <p>One unit cost $132.28 in parts. We set the retail price at $159.99.</p>
+        <table class="pf-table cl-cost">
+          <thead><tr><th>Part</th><th>Cost</th></tr></thead>
+          <tbody>
+            <tr><td>ESP32-C3-DevKit-RUST-1</td><td>$19.95</td></tr>
+            <tr><td>SEN0240 EMG sensor</td><td>$49.50</td></tr>
+            <tr><td>Adafruit 9-DoF IMU</td><td>$29.95</td></tr>
+            <tr><td>3.7 V 150 mAh battery</td><td>$4.24</td></tr>
+            <tr><td>DRV2605L haptic motor controller</td><td>$7.95</td></tr>
+            <tr><td>Vibrating mini motor disc</td><td>$1.95</td></tr>
+            <tr><td>Tactile switch buttons (3)</td><td>$0.75</td></tr>
+            <tr><td>5 mm plastic bevel LED holders (3)</td><td>$0.57</td></tr>
+            <tr><td>5 mm red LEDs (3)</td><td>$0.48</td></tr>
+            <tr><td>Overture TPU filament, blue (47 g)</td><td>$1.32</td></tr>
+            <tr><td>Hook-and-loop cable tie (2.7 in)</td><td>$0.67</td></tr>
+            <tr><td>Adafruit Qi wireless receiver</td><td>$14.95</td></tr>
+          </tbody>
+          <tfoot><tr><td>Total</td><td>$132.28</td></tr></tfoot>
+        </table>
+      </section>
+
+    </div>
+  </main>
+
+  <div id="modal" class="modal">
+    <span class="close">&times;</span>
+    <img class="modal-content" id="modalImage" alt="">
+  </div>
+
+  <script src="genauto-nav.js"></script>
+  <script src="genauto-layout.js"></script>
+  <script src="project.js"></script>
+  <script src="../blend.js" defer></script>
+</body>
+</html>
