@@ -1,6 +1,10 @@
 /* =====================================================================
-   SHARED HEADER for pages that scroll normally (about, gallery).
-   Put class="sticky-head" on <body> and use the same markup as about.html:
+   SHARED HEADER for the three pages in the nav: home (body.home4), gallery
+   and about (body.sticky-head). Every size here applies to all three, so the
+   header doesn't move or change when switching between them; loader.js
+   relies on that for its tab-style transition. Don't size the header
+   anywhere else.
+   Put class="sticky-head" on a scrolling page's <body> and use the same markup as about.html:
      <header class="site-header"><h1 id="title">…</h1><ul class="navigation">…</ul></header>
    The header is sticky with a solid background, so content never shows
    through gaps in the nav. Load this after styles.css / nav.css /
@@ -10,6 +14,11 @@
    ===================================================================== */
 
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+/* The home page never scrolls and the others do. Keeping the scrollbar's
+   space reserved on all of them stops the header shifting sideways when
+   switching between them (it did, by the scrollbar's width, on Windows). */
+html { scrollbar-gutter: stable; }
 
 body.sticky-head {
   height: auto;
@@ -24,7 +33,7 @@ body.sticky-head {
 
 /* ---------- header: title left, nav right ---------- */
 
-body.sticky-head .site-header {
+:is(body.sticky-head, body.home4) .site-header {
   position: sticky;
   top: 0;
   z-index: 10;
@@ -42,7 +51,7 @@ body.sticky-head .site-header {
   background-color: var(--dark-primary);
 }
 
-body.sticky-head .site-header #title {
+:is(body.sticky-head, body.home4) .site-header #title {
   position: static !important;
   top: auto !important;
   left: auto !important;
@@ -52,16 +61,16 @@ body.sticky-head .site-header #title {
   white-space: nowrap;
   font-size: clamp(22px, 4.6vh, 42px) !important;
 }
-body.sticky-head #title a { text-decoration: none; color: inherit; font-weight: inherit; }
+:is(body.sticky-head, body.home4) #title a { text-decoration: none; color: inherit; font-weight: inherit; }
 
-body.sticky-head .site-header .navigation {
+:is(body.sticky-head, body.home4) .site-header .navigation {
   position: static !important;
   top: auto !important;
   left: auto !important;
   right: auto !important;
   flex: 0 1 auto;
   margin: 0;
-  width: min(56vw, 780px) !important;
+  width: min(40vw, 540px) !important;
   height: clamp(32px, 5.6vh, 52px) !important;
   font-size: clamp(10px, 1.1vw, 16px) !important;
 }
@@ -75,7 +84,7 @@ body.sticky-head .site-header .navigation {
 
 @media (max-width: 760px), (orientation: portrait) and (max-width: 1100px) {
 
-  body.sticky-head .site-header {
+  :is(body.sticky-head, body.home4) .site-header {
     flex-direction: column;
     gap: 10px;
     padding:
@@ -84,15 +93,45 @@ body.sticky-head .site-header .navigation {
       10px;
   }
 
-  body.sticky-head .site-header #title {
+  :is(body.sticky-head, body.home4) .site-header #title {
     text-align: center !important;
     font-size: clamp(20px, 6.2vw, 32px) !important;
   }
 
-  body.sticky-head .site-header .navigation {
+  :is(body.sticky-head, body.home4) .site-header .navigation {
     width: 100% !important;
     max-width: 560px;
     height: clamp(26px, 3.8vh, 36px) !important;
     font-size: clamp(9px, 2.7vw, 12.5px) !important;
   }
+}
+
+/* ---------- the divider between the two tabs that aren't open ----------
+   It's an <li> in the list. Taking up no width, it can't nudge the labels
+   sideways, so they sit in exactly the same place on every page. */
+:is(body.sticky-head, body.home4) .site-header .navigation .vertical-row {
+  position: relative;
+  flex: 0 0 0;
+  width: 0 !important;
+  overflow: visible;
+  border: 0;
+  background: none !important;
+}
+:is(body.sticky-head, body.home4) .site-header .navigation .vertical-row a { display: none; }
+:is(body.sticky-head, body.home4) .site-header .navigation .vertical-row::before {
+  content: "";
+  position: absolute;
+  left: -0.75px;
+  top: 24%;
+  bottom: 20%;
+  width: 1.5px;
+  background: var(--light-secondary);
+  opacity: 0.5;
+  transition: opacity 0.3s ease-in-out;
+}
+:is(body.sticky-head, body.home4) .site-header .navigation:hover > .vertical-row::before { opacity: 0; }
+:is(body.sticky-head, body.home4) .site-header .navigation li:not(.vertical-row) {
+  box-sizing: border-box;
+  flex: 1 1 0;
+  width: auto;
 }

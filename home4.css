@@ -329,3 +329,22 @@ html body.home4.has-ring * { cursor: none !important; }
 .ring-cursor.is-down i { transform: scale(0.82); }
 html:has(body.is-dragging) .ring-cursor i { transform: scale(1.35, 0.62); }
 @media (prefers-reduced-motion: reduce) { .ring-cursor i, .ring-cursor i::after { transition: none !important; } }
+
+/* ---------------------------------------------------------------------
+   Header: the home page uses the shared header from page-header.css (loaded
+   after this file), the same one as Gallery and About. So in every layout
+   the page is a column: header, then the carousel in what's left (home.css
+   only did that for its compact layout; its desktop header was fixed over
+   a full-height track).
+   --------------------------------------------------------------------- */
+body.home4 .site-header { flex: 0 0 auto; }
+@media (min-width: 1381px) and (min-height: 641px) {
+  /* desktop only: home.css already lays the compact and split views out this way */
+  body.home4 { display: flex; flex-direction: column; }
+  body.home4 #blocker { display: none; }
+  body.home4 .home-main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  body.home4 .carousel { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+  /* the cards stay clear of the ruler at the bottom */
+  body.home4 .track { flex: 1 1 auto; min-height: 0; width: 100%; height: auto; margin: 0; --card-h: min(75vh, calc(100vh - 190px)); padding-bottom: 5vh; }
+}
+}

@@ -109,12 +109,19 @@
     var topH = Math.min(H, Math.ceil(y0t + band + 0.5 * amp + P + 2));
     var botH = Math.min(H, Math.ceil(y0b + band + 0.5 * amp + P + 2));
 
-    paint(strips.top,    W, topH, 0, 0,        alphaAt);
-    paint(strips.bottom, W, botH, 0, H - botH, alphaAt);
+    var sheet = sheetRGB(paper);
+    paint(strips.top,    W, topH, 0, 0,        alphaAt, sheet);
+    paint(strips.bottom, W, botH, 0, H - botH, alphaAt, sheet);
   }
 
-  /* draws navy-to-white mixes; fully white pixels stay transparent so the sheet shows through */
-  function paint(canvas, w, h, ox, oy, alphaAt) {
+  /* the sheet's own colour (white on genauto.html, navy on the dark version) */
+  function sheetRGB(paper) {
+    var m = /rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)/.exec(getComputedStyle(paper).backgroundColor || '');
+    return m ? [+m[1], +m[2], +m[3]] : [255, 255, 255];
+  }
+
+  /* draws page-to-sheet colour mixes; pixels that are fully sheet stay transparent so the sheet shows through */
+  function paint(canvas, w, h, ox, oy, alphaAt, sheet) {
     canvas.width = w;
     canvas.height = h;
     canvas.style.width = w + 'px';
@@ -128,9 +135,9 @@
         var a = alphaAt(x + ox, y + oy);
         if (a >= 1) continue;
         var i = (y * w + x) * 4;
-        d[i]     = r + (255 - r) * a;
-        d[i + 1] = g + (255 - g) * a;
-        d[i + 2] = b + (255 - b) * a;
+        d[i]     = r + (sheet[0] - r) * a;
+        d[i + 1] = g + (sheet[1] - g) * a;
+        d[i + 2] = b + (sheet[2] - b) * a;
         d[i + 3] = 255;
       }
     }

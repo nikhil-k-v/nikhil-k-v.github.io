@@ -124,10 +124,22 @@
     var t0 = performance.now(), raf = 0, done = false, covered = false;
     var spin0 = o.spin0 || Date.now();
 
+    var topPx = 0;
     function size() {
+      if (o.below != null) {
+        // tab mode: only the part of the page under the header is covered
+        var hd = document.querySelector('.site-header');
+        var t = hd ? Math.round(hd.getBoundingClientRect().bottom) : o.below;
+        if (t > 0 && t !== topPx) {
+          topPx = t;
+          cv.style.top = t + 'px';
+          cv.style.height = 'calc(100vh - ' + t + 'px)';
+          cv.style.height = 'calc(100lvh - ' + t + 'px)';
+        }
+      }
       var r = cv.getBoundingClientRect();
       W = r.width || window.innerWidth; H = r.height || window.innerHeight;
-      VH = Math.min(H, window.innerHeight || H);          // the part actually on screen
+      VH = Math.min(H, (window.innerHeight || H) - topPx);   // the part actually on screen
       dpr = Math.min(window.devicePixelRatio || 1, 3);
       cv.width = content.width = Math.round(W * dpr);
       cv.height = content.height = Math.round(H * dpr);
@@ -145,6 +157,8 @@
     root.appendChild(cv);
     size();
     window.addEventListener('resize', size);
+    // the header isn't parsed yet when a page's own screen is made; re-measure once it is
+    if (o.below != null && document.readyState === 'loading') document.addEventListener('DOMContentLoaded', size);
     if (o.cover === 'solid') { x.fillStyle = NAVY; x.fillRect(0, 0, cv.width, cv.height); }
 
     // letters settle left to right over o.scramble; the rest change every TICK
@@ -296,6 +310,7 @@
     else if (page) T = arrived
       ? { cover: 'solid', inDur: 0, scramble: 1050, out: 1350, outDur: 1100, outDir: 'up' }
       : { cover: 'solid', inDur: 380, scramble: 1150, out: 1450, outDur: 1100, outDir: 'up' };
+    else if (arrived && arrived.tab) T = { cover: 'solid', inDur: 0, scramble: 650, out: 850, outDur: 1100, outDir: 'down', below: arrived.top || 0 };
     else T = { cover: 'solid', inDur: 0, scramble: 1150, out: 1450, outDur: 1400, outDir: 'down' };
     if (arrived) T.spin0 = arrived.s;
 
@@ -347,8 +362,71 @@
     go(a.href);
   });
 
+  // ---------- switching between the pages in the nav ----------
+  // Home, Gallery and About share one header (page-header.css), so going from
+  // one to another is shown as changing tabs: the header stays, the clicked
+  // tab becomes the open one straight away, and only the part of the page
+  // under the header is covered, there and on the page that loads. Anything
+  // else (first visit, back from a project, a typed address) gets the full
+  // screen as before.
+  var NAV = { '/': 'home', '/index.html': 'home', '/updates.html': 'gallery', '/about.html': 'about' };
+  function navPage(pathname) { return NAV[pathname.replace(/\/+$/, '/')] || null; }
+
+  // the divider sits between the two tabs that aren't open, when they're neighbours
+  function openTab(target) {
+    var ul = document.querySelector('.site-header .navigation');
+    if (!ul) return;
+    var sep = ul.querySelector('.vertical-row');
+    if (!sep) { sep = document.createElement('li'); sep.className = 'vertical-row'; sep.appendChild(document.createElement('a')).textContent = '|'; }
+    if (sep.parentNode) sep.parentNode.removeChild(sep);
+    var tabs = Array.prototype.slice.call(ul.children), open = -1;
+    tabs.forEach(function (li, i) {
+      var a = li.querySelector('a[href]');
+      var on = !!a && navPage(new URL(a.href, location.href).pathname) === target;
+      li.classList.toggle('active', on);
+      if (a) { if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
+      if (on) open = i;
+    });
+    if (open === 0 && tabs.length > 2) ul.insertBefore(sep, tabs[2]);
+    else if (open === tabs.length - 1 && tabs.length > 2) ul.insertBefore(sep, tabs[1]);
+  }
+
+  function tabGo(url, target) {
+    if (leaving) return;
+    var hd = document.querySelector('.site-header');
+    var top = hd ? Math.round(hd.getBoundingClientRect().bottom) : 0;
+    var spin0 = Date.now();
+    openTab(target);
+    leaving = Screen({
+      cover: 'in', coverDur: 420, inDur: 0, scramble: Infinity, out: Infinity, spin0: spin0, below: top,
+      onCovered: function () {
+        try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), s: spin0, tab: 1, top: top })); } catch (_) {}
+        location.href = url;
+      }
+    });
+    if (document.hidden) location.href = url;
+  }
+
+  if (!page) document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (reduced || previewing) return;
+    var a = e.target && e.target.closest ? e.target.closest('.site-header a[href]') : null;
+    if (!a || a.target && a.target !== '_self') return;
+    var u;
+    try { u = new URL(a.href, location.href); } catch (_) { return; }
+    var here = navPage(location.pathname), there = navPage(u.pathname);
+    if (u.origin !== location.origin || !here || !there || !document.querySelector('.site-header .navigation')) return;
+    e.preventDefault();
+    if (here === there) return;                                // already on that tab
+    tabGo(a.href, there);
+  });
+
   // back to this page from the cache after leaving: take the cover off
   window.addEventListener('pageshow', function (e) {
-    if (e.persisted && leaving) { leaving.finish(); leaving = null; }
+    if (e.persisted && leaving) {
+      leaving.finish(); leaving = null;
+      var me = navPage(location.pathname);
+      if (me) openTab(me);                                     // the tab that was clicked isn't the open one here
+    }
   });
 })();

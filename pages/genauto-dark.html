@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
   <link rel="stylesheet" href="genauto.css">
-  <link rel="stylesheet" href="genauto-dark.css?v=1">
+  <link rel="stylesheet" href="genauto-dark.css?v=2">
   <style>
     /* ----- opening block: one row, three columns of equal height -----
        col 1: two horizontal videos stacked
@@ -75,7 +75,7 @@
 </script>
 
 <body class="ga-dm">
-  <script src="../loader.js?v=10" data-mode="page"></script>
+  <script src="../loader.js?v=11" data-mode="page"></script>
   <header>
   </header>
 
@@ -205,11 +205,11 @@
     <section class="ga-sec" id="simplification">
       <h2 class="ga-h2"><span>System simplification</span></h2>
       <div class="ga-simp" style="--h:190px;">
-        <figure class="ga-fig"><img src="../assets/GenAutoVids/slides/simp-bare.jpg" alt="Sketch of a driver's seat, pedals and steering wheel"><figcaption>The driver's seat.</figcaption></figure>
+        <figure class="ga-fig"><img src="../assets/GenAutoVids/slides/key/simp-bare.webp" alt="Sketch of a driver's seat, pedals and steering wheel"><figcaption>The driver's seat.</figcaption></figure>
         <span class="ga-arrow" aria-hidden="true"><svg viewBox="0 0 40 24"><path d="M4 12h18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M22 5l14 7-14 7z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg></span>
-        <figure class="ga-fig"><img src="../assets/GenAutoVids/slides/simp-coupling.jpg" alt="The steering wheel highlighted as the wheel coupling and the rest of the car as the vehicle"><figcaption>Two bodies: the wheel coupling and the vehicle.</figcaption></figure>
+        <figure class="ga-fig"><img src="../assets/GenAutoVids/slides/key/simp-coupling.webp" alt="The steering wheel highlighted as the wheel coupling and the rest of the car as the vehicle"><figcaption>Two bodies: the wheel coupling and the vehicle.</figcaption></figure>
         <span class="ga-arrow" aria-hidden="true"><svg viewBox="0 0 40 24"><path d="M4 12h18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M22 5l14 7-14 7z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg></span>
-        <figure class="ga-fig"><img src="../assets/GenAutoVids/slides/simp-actuator.jpg" alt="An actuator between the wheel coupling and the vehicle"><figcaption>The actuator sits between them.</figcaption></figure>
+        <figure class="ga-fig"><img src="../assets/GenAutoVids/slides/key/simp-actuator.webp" alt="An actuator between the wheel coupling and the vehicle"><figcaption>The actuator sits between them.</figcaption></figure>
       </div>
       <div class="ga-simp-text">
         <p>The robot only has to apply torque to the steering wheel. So the car splits into two bodies: the steering wheel, and everything else (the vehicle). An actuator between them turns the wheel by pushing against the vehicle.</p>
@@ -223,7 +223,7 @@
     <section class="ga-sec" id="actuator">
       <h2 class="ga-h2"><span>Actuator selection</span></h2>
       <div class="ga-fit fig-left" data-min="0.42" style="margin:0.4rem 0 1.4rem 0;">
-        <figure class="ga-fig fit"><img src="../assets/GenAutoVids/slides/torque-loop.jpg" alt="Torques between the wheel coupling, the actuator and the vehicle: external torque, actuator torque and reaction torque"><figcaption>The actuator in the system.</figcaption></figure>
+        <figure class="ga-fig fit"><img src="../assets/GenAutoVids/slides/key/torque-loop.webp" alt="Torques between the wheel coupling, the actuator and the vehicle: external torque, actuator torque and reaction torque"><figcaption>The actuator in the system.</figcaption></figure>
         <div>
           <p>The actuator applies torque <i>T</i><sub>act</sub> to the wheel coupling. The same torque acts on the actuator housing in the opposite direction (−<i>T</i><sub>act</sub>), and the vehicle has to hold it as the reaction torque <i>T</i><sub>react</sub>.</p>
           <p><i>T</i><sub>ext</sub> is the external torque on the steering wheel from the tires and the driver, which the motor measures itself.</p>
@@ -240,7 +240,7 @@
             <li>1 Mbit/s CAN control</li>
           </ul>
         </div>
-        <figure class="ga-fig ga-act-fig" style="--h:130px"><img src="../assets/GenAutoVids/slides/motor-sketch.jpg" alt="Sketch of a Cheetah-style pancake motor"></figure>
+        <figure class="ga-fig ga-act-fig" style="--h:130px"><img src="../assets/GenAutoVids/slides/key/motor-sketch.webp" alt="Sketch of a Cheetah-style pancake motor"></figure>
         <div class="ga-box ga-act-table">
           <table class="ga-spec">
             <thead><tr><th></th><th>Motor</th><th>Steering</th><th>Headroom</th></tr></thead>
@@ -259,7 +259,7 @@
 
       <h3 class="ga-h3" id="playback">Recording and playback</h3>
       <div class="ga-rec">
-        <figure class="ga-fig ga-rec-diag"><img data-zoom src="../assets/GenAutoVids/slides/control-loop.jpg" alt="High-level control system: desired angle minus the IMU angle feeds a PID controller that commands motor torque against the reaction torque mechanism and the external torque on the steering wheel"><figcaption>High-level control system: the torque loop.</figcaption></figure>
+        <figure class="ga-fig ga-rec-diag"><img data-zoom src="../assets/GenAutoVids/slides/key/control-loop.webp" alt="High-level control system: desired angle minus the IMU angle feeds a PID controller that commands motor torque against the reaction torque mechanism and the external torque on the steering wheel"><figcaption>High-level control system: the torque loop.</figcaption></figure>
         <figure class="ga-fig ga-vertical"><video data-autoplay data-src="../assets/web/uTurnRecord8s.mp4" poster="../assets/web/uTurnRecord8s.jpg" aria-label="A U-turn driven by hand while the robot records it"></video><figcaption>Recording a U-turn.</figcaption></figure>
         <figure class="ga-fig ga-vertical"><video data-autoplay data-src="../assets/web/uTurnPlayback8s.mp4" poster="../assets/web/uTurnPlayback8s.jpg" aria-label="The robot playing the U-turn back with nobody touching the wheel"></video><figcaption>Playing it back.</figcaption></figure>
       </div>
@@ -276,7 +276,7 @@
           <p class="ga-lead">The wheel coupling holds the actuator on the steering wheel. It has to fit any steering wheel, put the motor on the wheel's axis of rotation, and lock rigidly, using only clamps operated by hand, with no tools or permanent fasteners and no damage to the steering wheel.</p>
           <p>Steering wheels differ from car to car in four ways, and each one has its own joint to handle it.</p>
         </div>
-        <figure class="ga-fig"><div class="ga-strip" style="--g:0.5rem;flex-wrap:nowrap;"><img src="../assets/GenAutoVids/slides/offset-plus.jpg" alt="A steering wheel plus a motor" style="height:140px;width:auto;"><span class="ga-op" aria-hidden="true">=</span><img src="../assets/GenAutoVids/slides/offset-equals.jpg" alt="The motor mounted on the steering wheel" style="height:140px;width:auto;"></div></figure>
+        <figure class="ga-fig"><div class="ga-strip" style="--g:0.5rem;flex-wrap:nowrap;"><img src="../assets/GenAutoVids/slides/key/offset-plus.webp" alt="A steering wheel plus a motor" style="height:140px;width:auto;"><span class="ga-op" aria-hidden="true">=</span><img src="../assets/GenAutoVids/slides/key/offset-equals.webp" alt="The motor mounted on the steering wheel" style="height:140px;width:auto;"></div></figure>
       </div>
 
       <div class="ga-probhead">
@@ -369,8 +369,8 @@
         <span class="ga-label solution" style="grid-area:1 / 3">Solution</span>
         <div class="ga-strip ga-clamp-row" style="grid-area:2 / 3;">
           <figure class="ga-fig ga-incap-fig"><img data-zoom src="../assets/GenAutoVids/slides/clamp-parts.jpg" alt="An early printed clamp part next to the final one"><span class="ga-incap">Early vs. final iteration</span></figure>
-          <figure class="ga-fig ga-incap-fig"><img data-zoom src="../assets/GenAutoVids/slides/clamp-render.jpg" alt="CAD render of my toggle clamp"><span class="ga-incap">My clamp design.</span></figure>
-          <figure class="ga-fig ga-incap-fig ga-sketchbox"><img data-zoom src="../assets/GenAutoVids/slides/clamp-fourbar.svg" alt="A toggle clamp as a four-bar linkage: ground, handle, link and clamp arm"><span class="ga-incap">The four-bar linkage.</span></figure>
+          <figure class="ga-fig ga-incap-fig"><img data-zoom src="../assets/GenAutoVids/slides/key/clamp-render.webp" alt="CAD render of my toggle clamp"><span class="ga-incap">My clamp design.</span></figure>
+          <figure class="ga-fig ga-incap-fig ga-sketchbox"><img data-zoom src="../assets/GenAutoVids/slides/key/clamp-fourbar.svg" alt="A toggle clamp as a four-bar linkage: ground, handle, link and clamp arm"><span class="ga-incap">The four-bar linkage.</span></figure>
         </div>
         <p style="grid-area:3 / 3">Each clamp is a toggle clamp: a four-bar linkage that locks once the handle pushes the link just past center. It works across a range of sizes and shapes, and it's quick to open and close by hand. Changing the link lengths tunes the clamping force and how much the clamp deforms. They're printed in carbon fiber nylon.</p>
       </div>
@@ -383,11 +383,11 @@
         <h3 class="ga-h3" id="diameter">Handling all wheel diameters.</h3>
       </div>
       <div class="ga-grid" style="--h:160px;">
-        <figure class="ga-fig" style="grid-area:2 / 1"><img src="../assets/GenAutoVids/slides/diam-range.jpg" alt="A small and a large steering wheel"></figure>
+        <figure class="ga-fig" style="grid-area:2 / 1"><img src="../assets/GenAutoVids/slides/key/diam-range.webp" alt="A small and a large steering wheel"></figure>
         <p style="grid-area:3 / 1">Steering wheel diameters range from 14″ to 19″ on average, and many common wheels are smaller or larger.</p>
         <span class="ga-arrow" aria-hidden="true" style="grid-area:2 / 2"><svg viewBox="0 0 40 24"><path d="M4 12h18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M22 5l14 7-14 7z" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg></span>
         <span class="ga-label solution" style="grid-area:1 / 3">Solution</span>
-        <div class="ga-strip" style="grid-area:2 / 3;--g:0.6rem;flex-wrap:nowrap;"><figure class="ga-fig" style="--h:160px"><img src="../assets/GenAutoVids/slides/diam-bar.jpg" alt="The coupling bar across a steering wheel"></figure><figure class="ga-fig" style="--h:160px"><img src="../assets/GenAutoVids/slides/diam-revolute.jpg" alt="Revolute joints letting the bar span two different diameters"></figure></div>
+        <div class="ga-strip" style="grid-area:2 / 3;--g:0.6rem;flex-wrap:nowrap;"><figure class="ga-fig" style="--h:160px"><img src="../assets/GenAutoVids/slides/key/diam-bar.webp" alt="The coupling bar across a steering wheel"></figure><figure class="ga-fig" style="--h:160px"><img src="../assets/GenAutoVids/slides/key/diam-revolute.webp" alt="Revolute joints letting the bar span two different diameters"></figure></div>
         <p style="grid-area:3 / 3">A revolute joint before each clamping point. The bar spans any diameter without moving the center point.</p>
       </div>
 
@@ -397,30 +397,30 @@
       </div>
       <figure class="ga-fig ga-shape-row">
         <div class="ga-strip ga-row3">
-          <img data-zoom src="../assets/GenAutoVids/slides/diam-irregular.jpg" alt="Two steering wheels with the same width but different heights">
-          <img data-zoom src="../assets/GenAutoVids/slides/diam-irregular-bars.jpg" alt="A bar with a revolute joint at each end clamped across both wheels">
-          <img data-zoom src="../assets/GenAutoVids/slides/diam-irregular-fit.jpg" alt="The bar tilted out of parallel on the taller wheel">
+          <img data-zoom src="../assets/GenAutoVids/slides/key/diam-irregular.webp" alt="Two steering wheels with the same width but different heights">
+          <img data-zoom src="../assets/GenAutoVids/slides/key/diam-irregular-bars.webp" alt="A bar with a revolute joint at each end clamped across both wheels">
+          <img data-zoom src="../assets/GenAutoVids/slides/key/diam-irregular-fit.webp" alt="The bar tilted out of parallel on the taller wheel">
         </div>
         <figcaption>If the top/bottom edges aren't equidistant from the center, the coupling can't align.</figcaption>
       </figure>
       <p>With one bar and a revolute joint at each end, the bar only stays parallel to the wheel face if the wheel is round. Steering wheels aren't circles: if the top-to-bottom length differs from the width, the joint angles differ and the bar tilts.</p>
       <div class="ga-side">
-        <figure class="ga-fig"><img data-zoom src="../assets/GenAutoVids/slides/shape-spokes.jpg" alt="Four steering wheels with different spoke layouts"></figure>
+        <figure class="ga-fig"><img data-zoom src="../assets/GenAutoVids/slides/key/shape-spokes.webp" alt="Four steering wheels with different spoke layouts"></figure>
         <p>The bottom of the wheel can't be a clamping point anyway: there's a spoke there, which blocks the toggle clamp from wrapping around the wheel. And the spoke layout is different on every steering wheel.</p>
       </div>
 
       <span class="ga-label solution ga-sol-gap">Solution</span>
       <div class="ga-side ga-side-figs">
-        <figure class="ga-fig ga-shape-arms"><img data-zoom src="../assets/GenAutoVids/slides/shape-solution.svg?v=3" alt="The coupling without a wheel: a top arm from the centre to the top clamp, and two geared lower arms whose clamps can only move along red arcs, drawn at four positions along them"></figure>
+        <figure class="ga-fig ga-shape-arms"><img data-zoom src="../assets/GenAutoVids/slides/key/shape-solution.svg?v=3" alt="The coupling without a wheel: a top arm from the centre to the top clamp, and two geared lower arms whose clamps can only move along red arcs, drawn at four positions along them"></figure>
         <div>
           <p>Use two arms at the bottom instead of one, and let them swing out to the sides. They pivot about points below the wheel's center, not at it, so the arc each arm's clamp sweeps (red) isn't concentric with the rim. It has to cross the rim, at one point along the arc.</p>
           <p>The top arm and the arcs are the same on every wheel. Only the shape of the wheel changes, and that decides where along its arc each clamp meets it.</p>
         </div>
       </div>
-      <figure class="ga-fig ga-shape-row4"><img data-zoom src="../assets/GenAutoVids/slides/shape-examples.svg?v=3" alt="Four steering wheels straight on with the same top half and centre and different bottoms. The top arm and the red arcs are identical on all four; each lower arm stops where its arc meets that wheel's edge"></figure>
+      <figure class="ga-fig ga-shape-row4"><img data-zoom src="../assets/GenAutoVids/slides/key/shape-examples.svg?v=3" alt="Four steering wheels straight on with the same top half and centre and different bottoms. The top arm and the red arcs are identical on all four; each lower arm stops where its arc meets that wheel's edge"></figure>
       <div class="ga-strip ga-shape-cad">
-        <figure class="ga-fig"><img data-zoom src="../assets/GenAutoVids/slides/shape-cad-arms.jpg" alt="CAD of the coupling with the two lower arms labelled and red arrows showing how each swings"></figure>
-        <figure class="ga-fig"><img data-zoom src="../assets/GenAutoVids/slides/arm-gears.jpg" alt="Close-up of the meshed gears at the base of the lower arms"></figure>
+        <figure class="ga-fig"><img data-zoom src="../assets/GenAutoVids/slides/key/shape-cad-arms.webp" alt="CAD of the coupling with the two lower arms labelled and red arrows showing how each swings"></figure>
+        <figure class="ga-fig"><img data-zoom src="../assets/GenAutoVids/slides/key/arm-gears.webp" alt="Close-up of the meshed gears at the base of the lower arms"></figure>
       </div>
       <p class="ga-under">Coupling the two arms mechanically with gears keeps them symmetric: they always counter-rotate by the same angle.</p>
 
@@ -429,19 +429,19 @@
         <h3 class="ga-h3" id="offset">Wheels aren't concentric.</h3>
       </div>
       <div class="ga-grid" style="--h:220px;">
-        <figure class="ga-fig" style="grid-area:2 / 1"><img src="../assets/GenAutoVids/slides/offset-axis.jpg" alt="Two steering wheels: the geometric center and the axis of rotation don't line up"></figure>
+        <figure class="ga-fig" style="grid-area:2 / 1"><img src="../assets/GenAutoVids/slides/key/offset-axis.webp" alt="Two steering wheels: the geometric center and the axis of rotation don't line up"></figure>
         <p style="grid-area:3 / 1">Steering wheels almost always have an offset between their geometric center and their axis of rotation, to improve turning ease. The motor has to sit on the axis of rotation, not the center.</p>
         <span class="ga-arrow" aria-hidden="true" style="grid-area:2 / 2"><svg viewBox="0 0 40 24"><path d="M4 12h18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M22 5l14 7-14 7z" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg></span>
         <span class="ga-label solution" style="grid-area:1 / 3">Solution</span>
-        <figure class="ga-fig" style="grid-area:2 / 3"><img data-zoom src="../assets/GenAutoVids/slides/offset-cad-labelled.jpg" alt="CAD render of the prismatic joint, labelled: two steel shafts between the top clamp and the motor plate, with a red arrow along them showing the sliding direction"></figure>
+        <figure class="ga-fig" style="grid-area:2 / 3"><img data-zoom src="../assets/GenAutoVids/slides/key/offset-cad-labelled.webp" alt="CAD render of the prismatic joint, labelled: two steel shafts between the top clamp and the motor plate, with a red arrow along them showing the sliding direction"></figure>
         <p style="grid-area:3 / 3">A prismatic joint along the vertical axis: parallel steel shafts sliding through shaft mounts embedded in the CF nylon print. It is set once per car, so it doesn't need to be as smooth as the other joints.</p>
       </div>
 
       <h3 class="ga-h3">Full assembly.</h3>
-      <figure class="ga-fig ga-modular"><img data-zoom src="../assets/GenAutoVids/slides/modular-tree.jpg" alt="The modular attachment system: the end effector branches to a gear coupling and a prismatic joint; each chain is a planar arm or the prismatic joint, then a revolute joint, then a toggle clamp. Beside it, the CAD with those parts labelled"></figure>
+      <figure class="ga-fig ga-modular"><img data-zoom src="../assets/GenAutoVids/slides/key/modular-tree.webp" alt="The modular attachment system: the end effector branches to a gear coupling and a prismatic joint; each chain is a planar arm or the prismatic joint, then a revolute joint, then a toggle clamp. Beside it, the CAD with those parts labelled"></figure>
       <div class="ga-strip ga-assembly-row">
-        <figure class="ga-fig"><img data-zoom src="../assets/GenAutoVids/slides/modular-wheel.jpg" alt="The coupling clamped onto a steering wheel in CAD"></figure>
-        <figure class="ga-fig"><img data-zoom src="../assets/GenAutoVids/slides/shape-cad.jpg" alt="CAD render of the full coupling with motor, prismatic joint and the two lower arms"></figure>
+        <figure class="ga-fig"><img data-zoom src="../assets/GenAutoVids/slides/key/modular-wheel.webp" alt="The coupling clamped onto a steering wheel in CAD"></figure>
+        <figure class="ga-fig"><img data-zoom src="../assets/GenAutoVids/slides/key/shape-cad.webp" alt="CAD render of the full coupling with motor, prismatic joint and the two lower arms"></figure>
       </div>
       <p class="ga-under">The joints adjust to the steering wheel, then lock in place once all three toggle clamps are closed, constraining motion in every degree of freedom. The motor ends up concentric with the axis of rotation and parallel to the wheel, on any car.</p>
 
@@ -469,18 +469,18 @@
           <p class="ga-lead">For the actuator to turn the steering wheel, its housing has to be held still. Every N·m it applies to the wheel acts on the housing in the opposite direction, and something has to take that reaction torque.</p>
           <p>Existing steering robots take it with a frame mounted to the car.</p>
         </div>
-        <figure class="ga-fig fit"><img src="../assets/GenAutoVids/slides/react-torque.jpg" alt="Actuator torque on the wheel coupling and the equal and opposite reaction torque into the vehicle"></figure>
+        <figure class="ga-fig fit"><img src="../assets/GenAutoVids/slides/key/react-torque.webp" alt="Actuator torque on the wheel coupling and the equal and opposite reaction torque into the vehicle"></figure>
       </div>
 
       <h3 class="ga-h3">Industry solutions</h3>
       <div class="ga-grid ga-industry" style="--c: minmax(0,1fr) minmax(0,1fr); --g:2rem; --h:200px;">
         <p style="grid-area:1 / 1"><strong>Fixed to the windshield</strong></p>
-        <figure class="ga-fig" style="grid-area:2 / 1"><img src="../assets/GenAutoVids/slides/react-windshield.jpg" alt="Sketch of a reaction frame braced against the windshield"></figure>
+        <figure class="ga-fig" style="grid-area:2 / 1"><img src="../assets/GenAutoVids/slides/key/react-windshield.webp" alt="Sketch of a reaction frame braced against the windshield"></figure>
         <figure class="ga-fig photo" style="grid-area:3 / 1"><img src="../assets/GenAutoVids/slides/industry-windshield.jpg" alt="An existing steering robot held by a frame suction-cupped to the windshield"><figcaption>An existing windshield-mounted steering robot.</figcaption></figure>
         <p style="grid-area:4 / 1">A frame attached to the windshield with suction cups holds the actuator in front of the steering wheel. It sits in the driver's field of view, and the torque it can take is limited by the suction cups.</p>
         <p class="ga-price" style="grid-area:5 / 1">Cost: <strong>$20,000–100,000+</strong></p>
         <p style="grid-area:1 / 2"><strong>Fixed to the floor</strong></p>
-        <figure class="ga-fig" style="grid-area:2 / 2"><img src="../assets/GenAutoVids/slides/react-floor-arm.jpg" alt="Sketch of a reaction arm running from the wheel coupling down to the floor"></figure>
+        <figure class="ga-fig" style="grid-area:2 / 2"><img src="../assets/GenAutoVids/slides/key/react-floor-arm.webp" alt="Sketch of a reaction arm running from the wheel coupling down to the floor"></figure>
         <figure class="ga-fig photo" style="grid-area:3 / 2"><img src="../assets/GenAutoVids/slides/industry-floor.jpg" alt="An existing steering robot held by a steel frame fixed in the footwell"><figcaption>An existing floor-mounted steering robot.</figcaption></figure>
         <p style="grid-area:4 / 2">A rigid frame from the floor holds the actuator. It can take high torque, but it is large, has to be fitted to each car, and usually needs permanent modifications.</p>
         <p class="ga-price" style="grid-area:5 / 2">Cost: <strong>$20,000–100,000+</strong></p>
@@ -493,15 +493,15 @@
           <span class="ga-label problem">Problem<b class="ga-prob">Every car's footwell is different.</b></span>
           <p>A frame has to fit any car too. The steering column angle and the wheel height are different in every car, and they are measured relative to a floor whose shape, height and angle are also different in every car.</p>
           <div class="ga-strip" style="--g:1.4rem;flex-wrap:nowrap;">
-            <figure class="ga-fig" style="--h:110px"><img src="../assets/GenAutoVids/slides/column-angle.jpg" alt="Two steering wheels with different column angles"><figcaption>Column angle</figcaption></figure>
-            <figure class="ga-fig" style="--h:110px"><img src="../assets/GenAutoVids/slides/column-height.jpg" alt="Two steering wheels at different heights"><figcaption>Wheel height</figcaption></figure>
+            <figure class="ga-fig" style="--h:110px"><img src="../assets/GenAutoVids/slides/key/column-angle.webp" alt="Two steering wheels with different column angles"><figcaption>Column angle</figcaption></figure>
+            <figure class="ga-fig" style="--h:110px"><img src="../assets/GenAutoVids/slides/key/column-height.webp" alt="Two steering wheels at different heights"><figcaption>Wheel height</figcaption></figure>
           </div>
         </div>
         <span class="ga-arrow" style="align-self:center;" aria-hidden="true"><svg viewBox="0 0 40 24"><path d="M4 12h18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M22 5l14 7-14 7z" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg></span>
         <div class="ga-stack" style="--g:1rem;">
           <span class="ga-label solution">Solution</span>
           <p>Instead of a frame fixed to the car, the arm uses the floor as a constraint. It extends from the actuator until it meets the floor, without fastening to anything, and once extended it stops the actuator housing from moving in any direction.</p>
-          <figure class="ga-fig" style="--h:200px"><img src="../assets/GenAutoVids/slides/react-floor.jpg" alt="Sketch of the arm from the actuator down to the floor"></figure>
+          <figure class="ga-fig" style="--h:200px"><img src="../assets/GenAutoVids/slides/key/react-floor.webp" alt="Sketch of the arm from the actuator down to the floor"></figure>
         </div>
       </div>
 
@@ -537,7 +537,7 @@
         <h4 class="ga-subhead">Reaction wheel</h4>
         <p>The usual way to make torque without a fixed reference is a reaction wheel: accelerate a flywheel, and the housing gets the opposite torque. But the torque only lasts while the flywheel is accelerating. Once it reaches the motor's maximum speed, the motor can't produce any more (saturation). A flywheel's inertia also goes with <i>r</i>², so the small radius behind a steering wheel hurts it badly.</p>
         <div class="ga-vs-row">
-          <figure class="ga-fig"><img src="../assets/GenAutoVids/slides/react-wheel.jpg" alt="A reaction wheel mounted behind the actuator"></figure>
+          <figure class="ga-fig"><img src="../assets/GenAutoVids/slides/key/react-wheel.webp" alt="A reaction wheel mounted behind the actuator"></figure>
           <div class="ga-calc ga-math">
             <div class="note">Solid steel disc, <i>r</i> = 7.5 in, <i>t</i> = 2 in</div>
             <div><i>I</i> = ½ <i>m r</i>²</div>
@@ -555,7 +555,7 @@
         <h4 class="ga-subhead">My idea</h4>
         <p>Push against gravity instead, with a <strong><u>pendulum</u></strong>. Holding an offset mass up produces a sustained torque without accelerating anything: under a steering load, the pendulum tilts until gravity balances the torque. It never saturates, and it fits behind the steering wheel.</p>
         <div class="ga-vs-row">
-          <figure class="ga-fig"><img src="../assets/GenAutoVids/slides/pendulum.jpg" alt="A pendulum hanging from the actuator, with gravity providing the reaction torque"></figure>
+          <figure class="ga-fig"><img src="../assets/GenAutoVids/slides/key/pendulum.webp" alt="A pendulum hanging from the actuator, with gravity providing the reaction torque"></figure>
           <div class="ga-calc ga-math">
             <div class="note">Half annulus, <i>R</i><sub>o</sub> = 15 in, <i>R</i><sub>i</sub> = 3 in, <i>t</i> = 2 in, <i>m</i> ≈ 46 lb</div>
             <div><i>r</i><sub>cm</sub> = <span class="frac"><span>4(<i>R</i><sub>o</sub>³ − <i>R</i><sub>i</sub>³)</span><span>3π(<i>R</i><sub>o</sub>² − <i>R</i><sub>i</sub>²)</span></span></div>
@@ -573,7 +573,7 @@
     <section class="ga-sec" id="outcome">
       <h2 class="ga-h2"><span>Outcome</span></h2>
       <div class="ga-outcome-loop">
-        <figure class="ga-fig fill"><img data-zoom src="../assets/GenAutoVids/slides/block-diagram.jpg" alt="Block diagram: steering wheel, modular attachment system, and an actuation module with battery, motor, MCU, reaction torque mechanism, IMU and wireless transceiver"><figcaption>System diagram.</figcaption></figure>
+        <figure class="ga-fig fill"><img data-zoom src="../assets/GenAutoVids/slides/key/block-diagram.webp" alt="Block diagram: steering wheel, modular attachment system, and an actuation module with battery, motor, MCU, reaction torque mechanism, IMU and wireless transceiver"><figcaption>System diagram.</figcaption></figure>
       </div>
       <div class="ga-fit" style="margin-top:1.4rem;">
         <ul>
