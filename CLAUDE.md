@@ -52,7 +52,7 @@ domain that redirects to it through Cloudflare, outside this repo: don't change 
 | `page-header.css` | Shared sticky header (title left, nav right; stacked on phones/portrait tablets) for pages that scroll: about and gallery. Put `sticky-head` on `<body>` and copy the `<header class="site-header">` markup from `about.html`. Home has its own header in `home.css`. |
 | `about.html`, `about-page.css` | About page (header from `page-header.css`). |
 | `updates.html`, `gallery-page.css` | Gallery: Videos section (lazy-played) then Photos, CSS-column masonry (`.gal-grid`): 4/6 columns, 3/4 at ≤1100 px, 2/3 at ≤760 px. Header from `page-header.css`. Doesn't load `phonestyles.css` or `about.css`. |
-| `pages/*.html` | One page per project. `genauto.html` = steering robot (Gen Auto AI), `platform.html` = motion platform, `6dof.html` = desktop arm, `desmos.html` = cycloid generator, `cycloid.html` = cycloidal actuator, `braille.html` = braille display, `cufflink.html` = Cuff-Link (AMSE senior project, 2024), plus `controller`, `liq`, `sumo`, `propellers` (not linked from home). Old style (not yet rebuilt): `controller`, `liq`, `sumo`, `propellers`. `dynamicGif.html`, `platformGif.html` and `pages.js` are leftovers. See "Project page template" below. |
+| `pages/*.html` | One page per project. `genauto.html` = steering robot (Gen Auto AI), `platform.html` = motion platform, `6dof.html` = desktop arm, `desmos.html` = cycloid generator, `cycloid.html` = cycloidal actuator, `braille.html` = braille display, `cufflink.html` = Cuff-Link (2023–2024), plus `controller`, `liq`, `sumo`, `propellers` (not linked from home). Old style (not yet rebuilt): `controller`, `liq`, `sumo`, `propellers`. `dynamicGif.html`, `platformGif.html` and `pages.js` are leftovers. See "Project page template" below. |
 | `pages/page-styles.css` | Old global stylesheet every project page loads. Has sharp edges (see Gotchas). |
 | `pages/genauto.css` | Components for the write-up style (`.ga-sec`, `.ga-h2/h3`, `.ga-fig`, `.ga-grid`, `.ga-label`, `.ga-calc`, `.ga-nav` …). Steering robot page puts them on a white sheet (`.ga-paper`). |
 | `pages/project.css` | Same components on the navy background (`.ga-night`) plus media blocks: `.pj-grid/.pj-tile`, `.pj-split`, `.pj-wide`, `.pj-video`, `.pj-embed`, `.cyc-sim`, plus `.pj-white` (white panel for black-ink sketches), `.pj-code`, `.cy-bom`. Used by platform, 6dof, desmos, cycloid, braille. |
@@ -126,13 +126,16 @@ Black-ink sketches (like the braille figures) go on `.pj-white` panels. Tables u
 - Whether the 2023 maker portfolio video (`NxsyXVb6r7Q`) actually covers the braille
   display and the actuators. Both pages embed it saying so.
 
-- Cuff-Link (`cufflink.html`): text and numbers come from the team's final slides
-  (PDF on willcforte.com, which the sandbox shell can't download; WebFetch reads its
-  text only). Not confirmed by Nikhil: his own role on the team, the school name
-  (AMSE) and 2023 – 2024 timeframe (from Will Forte's page). The labelled render
-  shows an 8Ω speaker and "ESP32 IMU"; the cost table lists a haptic motor and an
-  Adafruit 9-DoF IMU instead, so the prose mentions neither speaker nor haptics. The
-  slide photos, storyboard, test tables and demo video aren't on the page yet.
+- Cuff-Link (`cufflink.html`): text and numbers come from the final slides PDF and
+  renders/videos Nikhil sent in chat (not in the Project files). His instructions:
+  don't say it was for school, nothing about who owned what, first person, and only
+  one small note that he worked on it with a friend, Will Forte, linked to
+  willcforte.com/robotics/cufflink/. No Affiliation box in the meta strip.
+  Still open: the labelled render shows an 8Ω speaker and "ESP32 IMU" while the cost
+  slide lists a haptic motor and an Adafruit 9-DoF IMU (the prose mentions neither
+  speaker nor haptics); the slide's "mean difference (trackpad - Cuff-Link)
+  126.54 ms" doesn't match its own tables (means 784 vs 888 ms), so the page shows
+  the tables and leaves the mean out; what the EMG, stasis and mode buttons do.
 
 ## Conventions
 

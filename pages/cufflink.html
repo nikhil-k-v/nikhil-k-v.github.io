@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="page-styles.css">
   <link rel="stylesheet" href="../about.css">
   <link rel="stylesheet" href="genauto.css">
-  <link rel="stylesheet" href="project.css?v=4">
+  <link rel="stylesheet" href="project.css?v=5">
 </head>
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZPCC960TZ2"></script>
@@ -26,7 +26,7 @@
 
   <button id="back-to-home" onclick="window.location.href='/index.html'; event.stopPropagation();">BACK</button>
 
-  <main>
+  <main class="cl-page">
     <div id="arm-anim-container" class="img-container" style="margin-top: 2rem !important;">
       <h1 class="page-title">CUFF-LINK</h1>
       <video class="anim" poster="../assets/anim/cufflinkanim-960.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source media="(max-width: 1100px)" src="../assets/anim/cufflinkanim-960.mp4" type="video/mp4"><source src="../assets/anim/cufflinkanim-1280.mp4" type="video/mp4"></video>
@@ -41,13 +41,9 @@
         <span class="meta-label">Overview</span>
         <span class="meta-value">EMG Sensor <em>/</em> IMU <em>/</em> ESP32-C3 <em>/</em> Bluetooth Low Energy <em>/</em> TPU Housing</span>
       </div>
-      <div class="meta-box meta-affiliation">
-        <span class="meta-label">Affiliation</span>
-        <span class="meta-value">Senior Project <em>/</em> AMSE</span>
-      </div>
       <div class="meta-box meta-status">
         <span class="meta-label">Status</span>
-        <span class="meta-value">Presented May 2024</span>
+        <span class="meta-value">Working prototype</span>
       </div>
     </section>
 
@@ -57,12 +53,19 @@
         <figure class="pj-tile clear" style="--ar:950/567"><img data-zoom src="../assets/web/img/cufflink-parts.png" alt="Render of the Cuff-Link with its parts labelled: three LEDs, three buttons, the ESP32-C3 dev board, IMU, speaker, Li-Po battery and Qi wireless charging receiver"></figure>
         <figure class="pj-tile light" style="--ar:1400/1349"><img data-zoom src="../assets/web/img/cufflink-drawing.png" alt="Line drawing of the Cuff-Link: a curved cuff with the circuit board, LEDs and buttons on top"></figure>
       </div>
+      <div class="pj-grid row3" style="--cols:3; margin-top:0.8rem;">
+        <figure class="pj-tile" style="--ar:4/3"><video data-autoplay data-src="../assets/web/cufflink-demo.mp4" poster="../assets/web/cufflink-demo.jpg" aria-label="Playing a game on a laptop with the Cuff-Link"></video><figcaption>Playing a game with it</figcaption></figure>
+        <figure class="pj-tile" style="--ar:4/3"><video data-autoplay data-src="../assets/web/cufflink-emg.mp4" poster="../assets/web/cufflink-emg.jpg" aria-label="The cuff on a forearm while the EMG signal plots on a laptop as the hand opens and closes"></video><figcaption>EMG signal</figcaption></figure>
+        <figure class="pj-tile" style="--ar:4/3"><img data-zoom style="object-position:50% 25%" src="../assets/web/img/cufflink-strap.jpg" alt="The printed blue cuff strapped to a wrist with Velcro and elastic" loading="lazy"></figure>
+      </div>
     </div>
 
     <nav class="ga-nav" aria-label="Page sections">
       <ol>
         <li><a href="#overview"><span class="tick"></span><span class="label">Overview</span></a></li>
         <li><a href="#design"><span class="tick"></span><span class="label">Design</span></a></li>
+        <li><a href="#ring"><span class="tick"></span><span class="label">Ring</span></a></li>
+        <li><a href="#electronics"><span class="tick"></span><span class="label">Electronics</span></a></li>
         <li><a href="#testing"><span class="tick"></span><span class="label">Testing</span></a></li>
         <li><a href="#cost"><span class="tick"></span><span class="label">Cost</span></a></li>
       </ol>
@@ -73,32 +76,80 @@
       <!-- ================= OVERVIEW ================= -->
       <section class="ga-sec" id="overview" data-open>
         <h2 class="ga-h2"><span>Overview</span></h2>
-        <p>The Cuff-Link is a computer input device you wear on your wrist, made for people with limited hand mobility. It reads an EMG sensor and an IMU and connects over Bluetooth. We wanted it to be affordable and competitive with a mouse or trackpad.</p>
-        <p>It was our senior project, built by a team of four, and we presented it at the Academy Senior Showcase in May 2024. <a href="https://willcforte.com/robotics/cufflink/" target="_blank" rel="noopener">Will Forte</a>, one of my teammates, has our final slides on his site.</p>
+        <p>The Cuff-Link is a computer input device you wear on your wrist, made for people with limited hand mobility. It reads an EMG sensor and an IMU and connects over Bluetooth. I wanted it to be affordable and competitive with a mouse or trackpad.</p>
+        <p>I worked on it with a friend, <a href="https://willcforte.com/robotics/cufflink/" target="_blank" rel="noopener">Will Forte</a>.</p>
       </section>
 
 
       <!-- ================= DESIGN ================= -->
       <section class="ga-sec" id="design" data-open>
         <h2 class="ga-h2"><span>Design</span></h2>
-        <p>The housing is printed in TPU and closes with Velcro straps. An ESP32-C3 dev board sits on top next to three buttons (power, stasis and mode) and three LEDs (power/charging, activated and signal). It runs off a 3.7 V 150 mAh Li-Po battery that charges through a Qi wireless receiver.</p>
-        <p>To put it on, you loosen the cuff, place it around your wrist and tighten the straps until the EMG sensor is flush with the skin. The power button connects it over Bluetooth, and the signal LED comes on when it's selected.</p>
-        <p>The design changed a lot along the way. We added a ring module to get more accurate IMU readings, reworked the Velcro and elastic for accessibility and electrode contact, and moved to Bluetooth Low Energy.</p>
-        <p>Instead of bulky cabling, we made our own multi-layer PCB out of copper and electrical tape. It sits under the ESP32 and flexes with the TPU housing.</p>
+        <div class="pj-split">
+          <div>
+            <p>The housing is printed in TPU and closes with Velcro straps. An ESP32-C3 dev board sits on top next to three buttons (power, stasis and mode) and three LEDs (power/charging, activated and signal). It runs off a 3.7 V 150 mAh Li-Po battery that charges through a Qi wireless receiver.</p>
+            <p>To put it on, you loosen the cuff, place it around your wrist and tighten the straps until the EMG sensor is flush with the skin. The power button connects it over Bluetooth, and the signal LED comes on when it's selected.</p>
+          </div>
+          <figure class="pj-tile" style="--ar:852/480; margin:0;"><video data-autoplay data-src="../assets/web/cufflink-tire.mp4" poster="../assets/web/cufflink-tire.jpg" aria-label="A car tire rolling over the printed TPU housing, which springs back"></video><figcaption>The TPU housing under a car tire</figcaption></figure>
+        </div>
+        <div class="pj-grid row3" style="--cols:3;">
+          <figure class="pj-tile light" style="--ar:1"><img data-zoom src="../assets/web/img/cufflink-coil.jpg" alt="Render of the cuff from the charging side, with the Qi receiver coil on its mount" loading="lazy"><figcaption class="dark">Qi receiver</figcaption></figure>
+          <figure class="pj-tile light" style="--ar:1"><img data-zoom src="../assets/web/img/cufflink-under.jpg" alt="The housing laid flat, seen from the inside, with pockets for the LEDs and buttons" loading="lazy"></figure>
+          <figure class="pj-tile" style="--ar:1"><img data-zoom src="../assets/web/img/cufflink-sketch.jpg" alt="Pencil sketch of the original concept with the ESP32, buttons, LED, speaker, vibrating disc, battery and EMG labelled" loading="lazy"><figcaption>Original concept</figcaption></figure>
+        </div>
+        <p>The design changed a lot from that first sketch. I added a ring module, reworked the Velcro and elastic for accessibility and electrode contact, moved to Bluetooth Low Energy and replaced the wiring with a flex PCB.</p>
+      </section>
+
+
+      <!-- ================= RING ================= -->
+      <section class="ga-sec" id="ring" data-open>
+        <h2 class="ga-h2"><span>Ring</span></h2>
+        <p>The ring module was added to get more accurate IMU readings. It carries a BNO055 breakout (1 in the render) and two 12 mm tactile buttons for left click (2) and right click (3).</p>
+        <div class="pj-grid row3" style="--cols:3;">
+          <figure class="pj-tile light" style="--ar:4/3"><img data-zoom src="../assets/web/img/cufflink-ring-parts.jpg" alt="Render of the ring module with numbered callouts" loading="lazy"></figure>
+          <figure class="pj-tile light" style="--ar:4/3"><img data-zoom src="../assets/web/img/cufflink-ring-copper.jpg" alt="The ring from below, with copper strips wrapped around it" loading="lazy"></figure>
+          <figure class="pj-tile" style="--ar:4/3"><img data-zoom src="../assets/web/img/cufflink-ring-photo.jpg" alt="The printed ring module on an index finger" loading="lazy"></figure>
+        </div>
+      </section>
+
+
+      <!-- ================= ELECTRONICS ================= -->
+      <section class="ga-sec" id="electronics" data-open>
+        <h2 class="ga-h2"><span>Electronics</span></h2>
+        <p>Instead of bulky cabling, I built a multi-layer PCB into the Cuff-Link out of copper and electrical tape. It sits under the ESP32 and flexes with the TPU.</p>
+        <div class="pj-grid row3" style="--cols:3;">
+          <figure class="pj-tile" style="--ar:1"><img data-zoom src="../assets/web/img/cufflink-traces.jpg" alt="Close-up render of four copper traces running down the housing from under the ESP32 board" loading="lazy"><figcaption>Copper traces</figcaption></figure>
+          <figure class="pj-tile" style="--ar:1"><img data-zoom src="../assets/web/img/cufflink-copper-photo.jpg" alt="A printed housing marked up in pen, next to the ESP32 board and hand-drawn trace layouts on tape" loading="lazy"></figure>
+          <figure class="pj-tile" style="--ar:1"><img data-zoom src="../assets/web/img/cufflink-ble.jpg" alt="A phone connected to the ESP32 over Bluetooth Low Energy, showing its services" loading="lazy"><figcaption>Connected over BLE</figcaption></figure>
+        </div>
       </section>
 
 
       <!-- ================= TESTING ================= -->
       <section class="ga-sec" id="testing" data-open>
         <h2 class="ga-h2"><span>Testing</span></h2>
-        <p>We had testers use the Cuff-Link and a trackpad and compared them. In the IMU test, the mean difference (trackpad minus Cuff-Link) was 126.54 ms, and the top three testers were faster with the Cuff-Link. Testers rated comfort at 7.7 out of 10 (±1.2).</p>
+        <p>Eight testers ran the same IMU test with the Cuff-Link and with a trackpad. The top three were faster with the Cuff-Link. Comfort was rated 7.7 out of 10 (±1.2).</p>
+        <table class="pf-table cl-test">
+          <thead>
+            <tr><th>Rank</th><th>Cuff-Link<span>speed</span></th><th><span>&nbsp;</span><span>accuracy</span></th><th>Trackpad<span>speed</span></th><th><span>&nbsp;</span><span>accuracy</span></th></tr>
+          </thead>
+          <tbody>
+            <tr><th>#1</th><td>684 ms</td><td>89%</td><td>765 ms</td><td>100%</td></tr>
+            <tr><th>#2</th><td>709 ms</td><td>100%</td><td>748 ms</td><td>100%</td></tr>
+            <tr><th>#3</th><td>751 ms</td><td>89%</td><td>768 ms</td><td>100%</td></tr>
+            <tr><th>#4</th><td>783 ms</td><td>100%</td><td>733 ms</td><td>80%</td></tr>
+            <tr><th>#5</th><td>1038 ms</td><td>100%</td><td>764 ms</td><td>100%</td></tr>
+            <tr><th>#6</th><td>1040 ms</td><td>80%</td><td>893 ms</td><td>73%</td></tr>
+            <tr><th>#7</th><td>1043 ms</td><td>100%</td><td>812 ms</td><td>89%</td></tr>
+            <tr><th>#8</th><td>1057 ms</td><td>89%</td><td>789 ms</td><td>89%</td></tr>
+          </tbody>
+        </table>
       </section>
 
 
       <!-- ================= COST ================= -->
       <section class="ga-sec" id="cost" data-open>
         <h2 class="ga-h2"><span>Cost</span></h2>
-        <p>One unit cost $132.28 in parts. We set the retail price at $159.99.</p>
+        <p>One unit cost $132.28 in parts. The retail price was set at $159.99.</p>
         <table class="pf-table cl-cost">
           <thead><tr><th>Part</th><th>Cost</th></tr></thead>
           <tbody>
