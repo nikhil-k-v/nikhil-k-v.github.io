@@ -47,6 +47,7 @@ domain that redirects to it through Cloudflare, outside this repo: don't change 
 | `index.html`, `home.js`, `home.css` | Home: project carousel. On portrait phones/tablets it's a split view (small carousel on top, dithered live preview of the selected project below). |
 | `index2.html`, `home2.js`, `home2.css`, `blend2.js` | Prototype home (not linked, `noindex`). Same as the home page on portrait phones. On desktop/landscape the open card (32vw, 20 % narrower than on index) becomes the top of its page: the animation grows and stays centred as on index but is drawn in front of the preview (its `.anim-wrap` uses the `#anim-key` SVG filter in index2.html: black keyed to transparent plus a soft dark halo, instead of the lighten blend), the card face fades to the page colour around a quarter (`--fc`, an `@property` in home2.css), and a dithered page preview (`.bpv`, also a link) fills the lower part down to the bottom edge, under the title and VIEW PROJECT button, which stay at the bottom as on index. The preview shows the phone version of the page: the 500 px render, full width. The preview is a child of the card, so it scrolls with the strip; two panes take turns so the old one can dither away while the new one comes in. `home2.js` is a fork of `home.js`; `blend2.js` is `blend.js` reading the colour from `.card`. Uses the same `assets/preview/` (the 500 px render). |
 | `index3.html`, `home3.js`, `home3.css` | Prototype home (not linked, `noindex`): `index.html` with the card animations drawn as halftone dots. `home.js` runs unchanged; `home3.js` adds a canvas to each card (the video stays in place at opacity 0 and the canvas reads its position from it) and a small bar at the bottom left that switches behaviour: open card turns sharp cell by cell, a sharp patch under the pointer, coarser with distance from the open card, or everything dots with sharp patches drifting over the open card. Doesn't load `blend.js` (the canvas does the lighten blend). |
+| `index4.html`, `home4.js`, `home4.css` | Prototype home (not linked, `noindex`): index2 with each card drawn as a drawing sheet. `home2.js` runs unchanged; `index4.html` is index2's markup with every card's labels, title and button moved into one `.tb` (title block) div, which is `display: contents` in the portrait split view so phones look like index. `home4.css` draws the frame, the centring marks (after ISO 5457 sheets), the ruled title block ("IV / XII", category, title, and a VIEW PROJECT cell on the open card) and turns the scrollbar into a ruler. `home4.js` adds mouse drag on the strip (6 px of travel before a press is a drag, momentum on release, rubber-band past the ends, the click after a drag is swallowed so cards don't toggle), one tick per card on the ruler (click scrolls that card to the middle; the handle is as wide as the part of the strip on screen) and the sheet count. Touch scrolling is left to the browser. |
 | `halftone.js` | The dot renderer for the above: one WebGL fragment shader in a hidden canvas shared by all cards, copied into each card's 2D canvas. Doing it on the CPU like the home preview costs 10–30 ms a card, because video frames have to be read back from the GPU. Holds the settings schema, the presets and `load()`/`save()` (localStorage `nv-halftone`). |
 | `halftone-lab.html`, `halftone-lab.js`, `halftone-lab.css` | Tool for tuning those dots (not linked, `noindex`, standalone CSS): sliders for every setting, shown live on a closed and an open card, with presets and copy/paste of the settings as JSON. It saves to localStorage, where `index3.html` reads them (live, if open in another tab). To make a look permanent, copy the JSON into the defaults in `halftone.js`. |
 | `page-header.css` | Shared sticky header (title left, nav right; stacked on phones/portrait tablets) for pages that scroll: about and gallery. Put `sticky-head` on `<body>` and copy the `<header class="site-header">` markup from `about.html`. Home has its own header in `home.css`. |
@@ -126,16 +127,26 @@ Black-ink sketches (like the braille figures) go on `.pj-white` panels. Tables u
 - Whether the 2023 maker portfolio video (`NxsyXVb6r7Q`) actually covers the braille
   display and the actuators. Both pages embed it saying so.
 
-- Cuff-Link (`cufflink.html`): text and numbers come from the final slides PDF and
-  renders/videos Nikhil sent in chat (not in the Project files). His instructions:
-  don't say it was for school, nothing about who owned what, first person, and only
-  one small note that he worked on it with a friend, Will Forte, linked to
-  willcforte.com/robotics/cufflink/. No Affiliation box in the meta strip.
-  Still open: the labelled render shows an 8Ω speaker and "ESP32 IMU" while the cost
-  slide lists a haptic motor and an Adafruit 9-DoF IMU (the prose mentions neither
-  speaker nor haptics); the slide's "mean difference (trackpad - Cuff-Link)
-  126.54 ms" doesn't match its own tables (means 784 vs 888 ms), so the page shows
-  the tables and leaves the mean out; what the EMG, stasis and mode buttons do.
+- Cuff-Link (`cufflink.html`): text and numbers come from the final slides PDF,
+  renders/videos Nikhil sent in chat, and his Drive folder "cufflink"
+  (id 11lfV3uEIfvF81Bvx0cldTpNbdXUF-gHG; the Drive connector can't download files
+  over 10 MB, so `IMG_1908.mov` and `IMG_2123.mov` from it aren't on the page). His
+  instructions: don't say it was for school, nothing about who owned what, first
+  person, and only one small note that he worked on it with a friend, Will Forte,
+  linked to willcforte.com/robotics/cufflink/. No Affiliation box in the meta strip.
+  No white tiles: CAD renders have their white background keyed out and are
+  brightened so they read on navy (`.pj-tile.clear`, WebP with alpha); the line
+  drawing is white lines. The pencil concept sketch was removed ("get rid of the
+  drawn image": confirm it was the sketch he meant and not the line drawing).
+  From Nikhil: the EMG sensor is the Gravity analog EMG sensor by OYMotion, used for
+  clicking, analog pressing / virtual touchscreen / gestures, and dragging in CAD;
+  the blue part in the tire video is a housing cut in half (a cross section) to show
+  the TPU design survives being run over.
+  Still open: the labelled render shows an 8Ω speaker while the cost slide lists a
+  haptic motor (the prose mentions neither); the slide's "mean difference
+  (trackpad - Cuff-Link) 126.54 ms" doesn't match its own tables (means 784 vs
+  888 ms), so the page shows the tables and leaves the mean out; what the stasis
+  and mode buttons do; what `IMG_1904` (cuff with a black wrist strap) shows.
 
 ## Conventions
 
@@ -149,6 +160,9 @@ Black-ink sketches (like the braille figures) go on `.pj-white` panels. Tables u
 - External facts (companies, products, prices) get looked up before they go on a page.
 
 **Design**
+- Nikhil's bar for the whole site: the coolest website anybody has seen, and never
+  AI-looking or padded with fluff or fake content. Every label and number on a
+  page has to be real.
 - Navy background (`--dark-primary` #051220), Montserrat via Typekit, STIX Two Text
   for math (`.ga-math`, italic variables).
 - Diagrams: hand-made SVG in a light "sketchbook" style (slightly wobbly lines,
@@ -177,6 +191,9 @@ Black-ink sketches (like the braille figures) go on `.pj-white` panels. Tables u
 - `genauto.html` sections are collapsed on phones; anything measured on load inside
   them needs a `resize` event after expanding (the layout script dispatches one).
 - Splide (carousels) and GSAP load from CDNs.
+- `home.css` `.see-more` (the button on the open home card) is sized from its own
+  text (em padding). Its old `0.1vh` padding with `1.8vw` bold type made the label
+  taller than its box.
 - A global `figcaption` rule caused 1600 px overflow before — check scrollWidth after
   adding captions.
 - `blog.html`, `pages/dynamicGif.html` and `pages/platformGif.html` aren't linked

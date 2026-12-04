@@ -181,13 +181,19 @@ body.home {
   bottom: 2.35vh;
   transform: translateX(-50%);
   z-index: 2;
-  padding: 0.1vh 7%;
-  font-size: 1.8vw;
+  /* sized from its own text: the old 0.1vh padding with 1.8vw bold type left
+     the label taller than the box around it */
+  padding: 0.68em 1.9em 0.62em;
+  font-family: inherit;
+  font-size: clamp(11px, 0.95vw, 18px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.16em;
   white-space: nowrap;
   color: var(--light-primary);
-  background-color: var(--dark-accent);
-  border: 2px solid var(--light-primary);
-  border-radius: 5px;
+  background-color: rgba(5, 18, 32, 0.6);
+  border: 1px solid rgba(236, 239, 244, 0.8);
+  border-radius: 4px;
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
@@ -196,7 +202,14 @@ body.home {
 .box.active .see-more {
   opacity: 1;
   visibility: visible;
-  transition: opacity 1s var(--ease-out), visibility 0s;
+  transition: opacity 1s var(--ease-out), visibility 0s,
+    color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+}
+.box.active .see-more:not([aria-disabled="true"]):hover,
+.box.active .see-more:not([aria-disabled="true"]):focus-visible {
+  color: var(--dark-primary);
+  background-color: var(--light-primary);
+  outline: none;
 }
 .see-more[aria-disabled="true"] {
   cursor: default;
@@ -363,8 +376,8 @@ body.home {
 
   .see-more {
     bottom: calc(var(--card-h) * 0.035);
-    padding: 0.3em 1.6em;
-    font-size: clamp(9px, calc(var(--card-h) * 0.034), 16px);
+    padding: 0.68em 1.7em 0.62em;
+    font-size: clamp(9px, calc(var(--card-h) * 0.024), 14px);
   }
 
   .divider { bottom: calc(var(--card-h) * 0.25); }
