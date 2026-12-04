@@ -146,7 +146,7 @@
         </div>
       </div>
 
-      <p class="ga-lead ga-intro-text">A steering robot that attaches to the steering wheel of any car in about a minute, without modifying it, and steers it for Gen Auto AI's autonomous driving stack. I'm a founding engineer at Gen Auto AI and owned this robot from concept to working build. Below is the engineering behind it.</p>
+      <p class="ga-lead ga-intro-text">A steering robot that attaches to the steering wheel of any car in about a minute, without modifying it, and steers it for Gen Auto AI's autonomous driving stack. I'm a founding engineer at Gen Auto AI and owned this robot from concept to working build.</p>
     </section>
 
 
@@ -154,7 +154,7 @@
 
     <section class="ga-sec" id="goal" style="margin-top:1.4rem;">
       <h2 class="ga-h2"><span>Autonomous drifting <small>for collision avoidance</small></span></h2>
-      <p class="ga-lead">Gen Auto is building an autonomous driving stack to drift ordinary commercial cars at the level of a professional stunt driver. The first maneuver is the J-turn, used for collision avoidance. To run on any car, the stack needs a way to turn that car's steering wheel. That is the steering robot.</p>
+      <p class="ga-lead">Gen Auto is building an autonomous driving stack to drift ordinary commercial cars at the level of a professional stunt driver, for collision avoidance. The steering robot has to implement this stack by attaching to and driving the steering wheel of any car, without permanent modifications.</p>
 
       <div class="ga-drift">
         <div class="col">
@@ -250,7 +250,7 @@
         </div>
       </div>
 
-      <p class="ga-under">This means none of the torque or force sensing hardware that every other solution needs. The gearing is low enough that the motor is backdrivable, so it senses the load on the steering wheel proprioceptively, through its own back-EMF and current. It also has a zero-torque mode that cancels the actuator's back-driving friction: the driver can use the steering wheel as though the robot weren't there, and the robot can record a maneuver as it's driven and play it back autonomously.</p>
+      <p class="ga-under">So it needs none of the torque or force sensing hardware that other solutions use. The gearing is low enough that the motor is backdrivable, so it senses the load on the steering wheel proprioceptively, through its own back-EMF and current. It also has a zero-torque mode that cancels the actuator's back-driving friction: the driver can use the steering wheel as though the robot weren't there, and the robot can record a maneuver as it's driven and play it back autonomously.</p>
 
 
       <h3 class="ga-h3" id="playback">Recording and playback</h3>
@@ -259,7 +259,7 @@
         <figure class="ga-fig ga-vertical"><video data-autoplay data-src="../assets/web/uTurnRecord8s.mp4" poster="../assets/web/uTurnRecord8s.jpg" aria-label="A U-turn driven by hand while the robot records it"></video><figcaption>Recording a U-turn.</figcaption></figure>
         <figure class="ga-fig ga-vertical"><video data-autoplay data-src="../assets/web/uTurnPlayback8s.mp4" poster="../assets/web/uTurnPlayback8s.jpg" aria-label="The robot playing the U-turn back with nobody touching the wheel"></video><figcaption>Playing it back.</figcaption></figure>
       </div>
-      <p class="ga-under">The torque sensing is what makes this possible: in zero-torque mode the robot follows the wheel while someone drives, records the maneuver, then plays it back by itself. These are the first eight seconds of the same U-turn, recorded and played back.</p>
+      <p class="ga-under">In zero-torque mode the robot follows the wheel while someone drives and records the maneuver, then plays it back by itself. These are the first eight seconds of the same U-turn, recorded and played back.</p>
     </section>
 
 
@@ -269,8 +269,8 @@
       <h2 class="ga-h2"><span>Attaching to <u>any</u> steering wheel</span></h2>
       <div class="ga-cols" style="--c: minmax(0,1fr) auto; --g:2rem;">
         <div>
-          <p class="ga-lead">The wheel coupling holds the actuator on the steering wheel. It has to fit any steering wheel, put the motor on the wheel's axis of rotation, and lock rigidly, using only clamps operated by hand. No tools, no permanent fasteners, and no damage to the steering wheel.</p>
-          <p>Each subsection below is one way steering wheels differ from car to car, and the joint that handles it.</p>
+          <p class="ga-lead">The wheel coupling holds the actuator on the steering wheel. It has to fit any steering wheel, put the motor on the wheel's axis of rotation, and lock rigidly, using only clamps operated by hand, with no tools or permanent fasteners and no damage to the steering wheel.</p>
+          <p>Steering wheels differ from car to car in four ways, and each one has its own joint to handle it.</p>
         </div>
         <figure class="ga-fig"><div class="ga-strip" style="--g:0.5rem;flex-wrap:nowrap;"><img src="../assets/GenAutoVids/slides/offset-plus.jpg" alt="A steering wheel plus a motor" style="height:140px;width:auto;"><span class="ga-op" aria-hidden="true">=</span><img src="../assets/GenAutoVids/slides/offset-equals.jpg" alt="The motor mounted on the steering wheel" style="height:140px;width:auto;"></div></figure>
       </div>
@@ -527,7 +527,7 @@
       <h2 class="ga-h2"><span>Self-contained actuation <small>basis for patent</small></span></h2>
       <p class="ga-lead">Removing the frame entirely would make the robot much simpler to use. It wouldn't have to adapt to each car's interior, it would be smaller, and with a battery it would be wireless, with no power cables running through the cabin. The whole robot would be the part on the steering wheel.</p>
 
-      <p class="ga-claim"><strong><u>Self-contained actuation should be impossible.</u></strong> Without pushing against the car, the only thing left to push against is a mass carried by the robot, and no mass that fits within a steering wheel's envelope can produce enough reaction torque.</p>
+      <p class="ga-claim"><strong><u>Self-contained actuation shouldn't be possible:</u></strong> without pushing against the car, the only thing left to push against is a mass carried by the robot, and no mass that fits within a steering wheel's envelope can produce enough reaction torque.</p>
 
       <div class="ga-vs">
         <h4 class="ga-subhead">Reaction wheel</h4>
@@ -545,7 +545,7 @@
         <p>Even with a 50 lb steel disc, the motor couldn't hold a 3 N·m turn for more than 5.5 seconds.</p>
       </div>
 
-      <p class="ga-question">So the robot can't push against the car, and it can't keep accelerating a mass. How can it produce a torque at all?</p>
+      <p class="ga-question">So the robot can't push against the car, and it can't keep accelerating a mass.</p>
 
       <div class="ga-vs">
         <h4 class="ga-subhead">My idea</h4>
@@ -559,7 +559,7 @@
             <div><i>τ</i><sub>max</sub> = <i>τ</i>(90°) ≈ <span class="res">19.45 N·m</span></div>
           </div>
         </div>
-        <p>Gravity is a free ~10× multiplier (<i>g</i> ≈ 9.8 m/s²) on the torque a mass can make, and it never runs out. The pendulum's torque also goes with <i>r</i>, not <i>r</i>², so a small radius matters much less: the opposite of the reaction wheel. Holding this pendulum at 90° takes 19.45 N·m, more than the 15 N·m peak steering torque, so in practice it never gets there.</p>
+        <p>Gravity multiplies the torque a mass can make by about 10 (<i>g</i> ≈ 9.8 m/s²) and doesn't saturate. The pendulum's torque also goes with <i>r</i>, not <i>r</i>², so the small radius matters much less than it does for a reaction wheel. Holding this pendulum at 90° takes 19.45 N·m, more than the 15 N·m peak steering torque, so in practice it never gets there.</p>
       </div>
     </section>
 
@@ -573,7 +573,7 @@
       </div>
       <div class="ga-fit" style="margin-top:1.4rem;">
         <ul>
-          <li><strong>It works.</strong></li>
+          <li><strong>Working prototype, tested in cars.</strong></li>
           <li>Commercialization grant funding.</li>
           <li>Patent process and protection through TechAdvance at Rutgers.</li>
           <li>Interest from universities and ADAS testing subcontractors.</li>
