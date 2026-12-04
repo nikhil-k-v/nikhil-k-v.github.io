@@ -19,9 +19,11 @@
   <link rel="stylesheet" href="nav.css">
   <link rel="stylesheet" href="phonestyles.css">
   <link rel="stylesheet" href="home.css?v=9">
+  <link rel="stylesheet" href="home2.css?v=6">
+  <link rel="stylesheet" href="home4.css?v=3">
 </head>
 
-<body class="home">
+<body class="home home2 home4">
   <script src="loader.js?v=10"></script>
 
   <header class="site-header">
@@ -34,11 +36,36 @@
     </ul>
   </header>
 
+  <!-- desktop/compact: the card animations sit in front of the preview, so
+       instead of blending (lighten) their black is turned into transparency
+       (alpha from brightness) and a soft dark halo is put under them to set
+       them off from the preview's dots. Used by .anim-wrap in home2.css. -->
+  <svg class="fx-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="anim-key" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" type="matrix" result="keyed"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  1.6 1.6 1.6 0 -0.06"/>
+      <feGaussianBlur in="keyed" stdDeviation="7" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" result="halo"
+        values="0 0 0 0 0.02  0 0 0 0 0.07  0 0 0 0 0.125  0 0 0 0.9 0"/>
+      <feMerge>
+        <feMergeNode in="halo"/>
+        <feMergeNode in="keyed"/>
+      </feMerge>
+    </filter>
+  </svg>
+
   <div id="blocker"></div>
 
   <main class="home-main">
 
-    <!-- ============ CAROUSEL ============
+    <!-- Prototype (index2): on desktop the selected card turns into the top of
+         its project page. Its animation grows and stays centred, the card
+         fades into the background around a third of the way down, and the dithered page preview fills the
+         lower half (home2.js puts it there). The title and VIEW PROJECT button
+         stay at the bottom as before. Portrait phones and tablets keep the
+         split view from index.html.
+
+         ============ CAROUSEL ============
          data-href      → internal project page
          data-external  → opens in a new tab
          neither        → "coming soon"            -->
@@ -46,106 +73,173 @@
       <div class="track" id="containers">
 
         <div class="box active" data-href="pages/genauto.html">
-          <span class="s-title">STEERING ROBOT</span>
-          <video style="left: 44%; top: 52%; max-width: 300%; filter: brightness(1.75);" class="anims" poster="assets/anim/steeringAnim-960.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source media="(max-width: 1100px)" src="assets/anim/steeringAnim-960.mp4" type="video/mp4"><source src="assets/anim/steeringAnim-1280.mp4" type="video/mp4"></video>
-          <p class="index-label">I</p>
-          <p class="index-label cat">[MECHATRONICS @ GEN AUTO AI]</p>
-          <button class="see-more" type="button">PROJECT DETAILS</button>
-          <div class="divider"></div>
+          <div class="card">
+            <div class="anim-wrap">
+              <video style="left: 44%; top: 52%; max-width: 300%; filter: brightness(1.75);" class="anims" poster="assets/anim/steeringAnim-960.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source media="(max-width: 1100px)" src="assets/anim/steeringAnim-960.mp4" type="video/mp4"><source src="assets/anim/steeringAnim-1280.mp4" type="video/mp4"></video>
+            </div>
+          </div>
+          <div class="tb">
+            <p class="index-label">I</p>
+            <p class="index-label cat">MECHATRONICS @ GEN AUTO AI</p>
+            <span class="s-title">STEERING ROBOT</span>
+            <button class="see-more" type="button">VIEW PROJECT</button>
+          </div>
         </div>
 
         <div class="box" data-href="pages/platform.html">
-          <span class="s-title">MOTION PLATFORM</span>
-          <video style="left: 53%; top: 50%; max-width: 170%; filter: contrast(1.3) brightness(1);" class="anims" poster="assets/anim/platform-960.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source media="(max-width: 1100px)" src="assets/anim/platform-960.mp4" type="video/mp4"><source src="assets/anim/platform-1280.mp4" type="video/mp4"></video>
-          <p class="index-label">II</p>
-          <p class="index-label cat">[ACADEMIC RESEARCH]</p>
-          <button class="see-more" type="button">PROJECT DETAILS</button>
-          <div class="divider"></div>
+          <div class="card">
+            <div class="anim-wrap">
+              <video style="left: 53%; top: 50%; max-width: 170%; filter: contrast(1.3) brightness(1);" class="anims" poster="assets/anim/platform-960.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source media="(max-width: 1100px)" src="assets/anim/platform-960.mp4" type="video/mp4"><source src="assets/anim/platform-1280.mp4" type="video/mp4"></video>
+            </div>
+          </div>
+          <div class="tb">
+            <p class="index-label">II</p>
+            <p class="index-label cat">ACADEMIC RESEARCH</p>
+            <span class="s-title">MOTION PLATFORM</span>
+            <button class="see-more" type="button">VIEW PROJECT</button>
+          </div>
         </div>
 
         <div class="box" data-href="pages/6dof.html">
-          <span class="s-title">6DOF DESKTOP ARM</span>
-          <video style="left: 50%; top: 50%; max-width: 190%; filter: brightness(1.25);" class="anims" poster="assets/anim/armanim-compressed-960.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source media="(max-width: 1100px)" src="assets/anim/armanim-compressed-960.mp4" type="video/mp4"><source src="assets/anim/armanim-compressed-1280.mp4" type="video/mp4"></video>
-          <p class="index-label">III</p>
-          <p class="index-label cat">[OPEN SOURCE]</p>
-          <button class="see-more" type="button">PROJECT DETAILS</button>
-          <div class="divider"></div>
+          <div class="card">
+            <div class="anim-wrap">
+              <video style="left: 50%; top: 50%; max-width: 190%; filter: brightness(1.25);" class="anims" poster="assets/anim/armanim-compressed-960.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source media="(max-width: 1100px)" src="assets/anim/armanim-compressed-960.mp4" type="video/mp4"><source src="assets/anim/armanim-compressed-1280.mp4" type="video/mp4"></video>
+            </div>
+          </div>
+          <div class="tb">
+            <p class="index-label">III</p>
+            <p class="index-label cat">OPEN SOURCE</p>
+            <span class="s-title">6DOF DESKTOP ARM</span>
+            <button class="see-more" type="button">VIEW PROJECT</button>
+          </div>
         </div>
 
         <div class="box" data-href="pages/cufflink.html">
-          <span class="s-title">CUFF-LINK</span>
-          <video style="left: 58%; top: 53%; max-width: 300%; filter: brightness(1.45);" class="anims" poster="assets/anim/cufflinkanim-960.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source media="(max-width: 1100px)" src="assets/anim/cufflinkanim-960.mp4" type="video/mp4"><source src="assets/anim/cufflinkanim-1280.mp4" type="video/mp4"></video>
-          <p class="index-label">IV</p>
-          <p class="index-label cat">[PRODUCT DEVELOPMENT]</p>
-          <button class="see-more" type="button">PROJECT DETAILS</button>
-          <div class="divider"></div>
+          <div class="card">
+            <div class="anim-wrap">
+              <video style="left: 58%; top: 53%; max-width: 300%; filter: brightness(1.45);" class="anims" poster="assets/anim/cufflinkanim-960.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source media="(max-width: 1100px)" src="assets/anim/cufflinkanim-960.mp4" type="video/mp4"><source src="assets/anim/cufflinkanim-1280.mp4" type="video/mp4"></video>
+            </div>
+          </div>
+          <div class="tb">
+            <p class="index-label">IV</p>
+            <p class="index-label cat">PRODUCT DEVELOPMENT</p>
+            <span class="s-title">CUFF-LINK</span>
+            <button class="see-more" type="button">VIEW PROJECT</button>
+          </div>
         </div>
 
         <div class="box" data-external="https://tubaa.dev" data-preview-zoom="1.15" data-preview-src="assets/anim/tubaa-preview.mp4?v=2">
-          <span class="s-title">PROPELLER RESEARCH</span>
-          <video style="right: 0%; top: 50%; max-width: 115%; opacity: 95%; mix-blend-mode: lighten;" class="anims" src="assets/anim/tubaa.mp4" poster="assets/anim/tubaa.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
-          <p class="index-label">V</p>
-          <p class="index-label cat">[ACADEMIC RESEARCH]</p>
-          <button class="see-more" type="button">PROJECT DETAILS</button>
-          <div class="divider"></div>
+          <div class="card">
+            <div class="anim-wrap">
+              <video style="right: 0%; top: 50%; max-width: 115%; opacity: 95%; mix-blend-mode: lighten;" class="anims" src="assets/anim/tubaa.mp4" poster="assets/anim/tubaa.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+            </div>
+          </div>
+          <div class="tb">
+            <p class="index-label">V</p>
+            <p class="index-label cat">ACADEMIC RESEARCH</p>
+            <span class="s-title">PROPELLER RESEARCH</span>
+            <button class="see-more" type="button">VIEW PROJECT</button>
+          </div>
         </div>
 
         <div class="spacer" aria-hidden="true"></div>
 
         <div class="box" data-href="pages/desmos.html">
-          <span class="s-title">CYCLOID GENERATOR</span>
-          <video style="left: 56%; top: 49%; max-height: 140%;" class="anims" poster="assets/anim/desmosAnim1-960.jpg" muted loop playsinline preload="none" data-lazy aria-hidden="true"><source media="(max-width: 1100px)" src="assets/anim/desmosAnim1-960.mp4" type="video/mp4"><source src="assets/anim/desmosAnim1-1280.mp4" type="video/mp4"></video>
-          <p class="index-label">VI</p>
-          <button class="see-more" type="button">PROJECT DETAILS</button>
-          <div class="divider"></div>
+          <div class="card">
+            <div class="anim-wrap">
+              <video style="left: 56%; top: 49%; max-height: 140%;" class="anims" poster="assets/anim/desmosAnim1-960.jpg" muted loop playsinline preload="none" data-lazy aria-hidden="true"><source media="(max-width: 1100px)" src="assets/anim/desmosAnim1-960.mp4" type="video/mp4"><source src="assets/anim/desmosAnim1-1280.mp4" type="video/mp4"></video>
+            </div>
+          </div>
+          <div class="tb">
+            <p class="index-label">VI</p>
+            <p class="index-label cat"></p>
+            <span class="s-title">CYCLOID GENERATOR</span>
+            <button class="see-more" type="button">VIEW PROJECT</button>
+          </div>
         </div>
 
         <div class="box" data-href="pages/braille.html">
-          <span class="s-title">BRAILLE DISPLAY</span>
-          <video style="left: 56%; max-width: 180%;" class="anims" poster="assets/anim/BraileAnim-960.jpg" muted loop playsinline preload="none" data-lazy aria-hidden="true"><source media="(max-width: 1100px)" src="assets/anim/BraileAnim-960.mp4" type="video/mp4"><source src="assets/anim/BraileAnim-1280.mp4" type="video/mp4"></video>
-          <p class="index-label">VII</p>
-          <button class="see-more" type="button">PROJECT DETAILS</button>
-          <div class="divider"></div>
+          <div class="card">
+            <div class="anim-wrap">
+              <video style="left: 56%; max-width: 180%;" class="anims" poster="assets/anim/BraileAnim-960.jpg" muted loop playsinline preload="none" data-lazy aria-hidden="true"><source media="(max-width: 1100px)" src="assets/anim/BraileAnim-960.mp4" type="video/mp4"><source src="assets/anim/BraileAnim-1280.mp4" type="video/mp4"></video>
+            </div>
+          </div>
+          <div class="tb">
+            <p class="index-label">VII</p>
+            <p class="index-label cat"></p>
+            <span class="s-title">BRAILLE DISPLAY</span>
+            <button class="see-more" type="button">VIEW PROJECT</button>
+          </div>
         </div>
 
         <div class="box" data-href="pages/cycloid.html">
-          <span class="s-title">CYCLOIDAL ACTUATOR</span>
-          <video class="anims" poster="assets/anim/CycloidAnim-960.jpg" muted loop playsinline preload="none" data-lazy aria-hidden="true"><source media="(max-width: 1100px)" src="assets/anim/CycloidAnim-960.mp4" type="video/mp4"><source src="assets/anim/CycloidAnim-1280.mp4" type="video/mp4"></video>
-          <p class="index-label">VIII</p>
-          <button class="see-more" type="button">PROJECT DETAILS</button>
-          <div class="divider"></div>
+          <div class="card">
+            <div class="anim-wrap">
+              <video class="anims" poster="assets/anim/CycloidAnim-960.jpg" muted loop playsinline preload="none" data-lazy aria-hidden="true"><source media="(max-width: 1100px)" src="assets/anim/CycloidAnim-960.mp4" type="video/mp4"><source src="assets/anim/CycloidAnim-1280.mp4" type="video/mp4"></video>
+            </div>
+          </div>
+          <div class="tb">
+            <p class="index-label">VIII</p>
+            <p class="index-label cat"></p>
+            <span class="s-title">CYCLOIDAL ACTUATOR</span>
+            <button class="see-more" type="button">VIEW PROJECT</button>
+          </div>
         </div>
 
         <div class="box" data-href="pages/controller.html">
-          <span class="s-title">6DOF ARM CONTROLLER</span>
-          <video style="left: 56%; top: 50%; max-height: 130%;" class="anims" poster="assets/anim/armcont-compressed-960.jpg" muted loop playsinline preload="none" data-lazy aria-hidden="true"><source media="(max-width: 1100px)" src="assets/anim/armcont-compressed-960.mp4" type="video/mp4"><source src="assets/anim/armcont-compressed-1280.mp4" type="video/mp4"></video>
-          <p class="index-label">IX</p>
-          <button class="see-more" type="button">PROJECT DETAILS</button>
-          <div class="divider"></div>
+          <div class="card">
+            <div class="anim-wrap">
+              <video style="left: 56%; top: 50%; max-height: 130%;" class="anims" poster="assets/anim/armcont-compressed-960.jpg" muted loop playsinline preload="none" data-lazy aria-hidden="true"><source media="(max-width: 1100px)" src="assets/anim/armcont-compressed-960.mp4" type="video/mp4"><source src="assets/anim/armcont-compressed-1280.mp4" type="video/mp4"></video>
+            </div>
+          </div>
+          <div class="tb">
+            <p class="index-label">IX</p>
+            <p class="index-label cat"></p>
+            <span class="s-title">6DOF ARM CONTROLLER</span>
+            <button class="see-more" type="button">VIEW PROJECT</button>
+          </div>
         </div>
 
         <div class="box" data-href="pages/liq.html">
-          <span class="s-title">LIQUID PISTON</span>
-          <video style="left: 54%;" class="anims" poster="assets/anim/liq-compressed-960.jpg" muted loop playsinline preload="none" data-lazy aria-hidden="true"><source media="(max-width: 1100px)" src="assets/anim/liq-compressed-960.mp4" type="video/mp4"><source src="assets/anim/liq-compressed-1280.mp4" type="video/mp4"></video>
-          <p class="index-label">X</p>
-          <button class="see-more" type="button">PROJECT DETAILS</button>
-          <div class="divider"></div>
+          <div class="card">
+            <div class="anim-wrap">
+              <video style="left: 54%;" class="anims" poster="assets/anim/liq-compressed-960.jpg" muted loop playsinline preload="none" data-lazy aria-hidden="true"><source media="(max-width: 1100px)" src="assets/anim/liq-compressed-960.mp4" type="video/mp4"><source src="assets/anim/liq-compressed-1280.mp4" type="video/mp4"></video>
+            </div>
+          </div>
+          <div class="tb">
+            <p class="index-label">X</p>
+            <p class="index-label cat"></p>
+            <span class="s-title">LIQUID PISTON</span>
+            <button class="see-more" type="button">VIEW PROJECT</button>
+          </div>
         </div>
 
         <div class="box" data-href="pages/sumo.html">
-          <span class="s-title">SUMO CONTROLLER</span>
-          <video style="left: 56%; top: 50%; max-height: 110%;" class="anims" poster="assets/anim/sumo-anim-960.jpg" muted loop playsinline preload="none" data-lazy aria-hidden="true"><source media="(max-width: 1100px)" src="assets/anim/sumo-anim-960.mp4" type="video/mp4"><source src="assets/anim/sumo-anim-1280.mp4" type="video/mp4"></video>
-          <p class="index-label">XI</p>
-          <button class="see-more" type="button">PROJECT DETAILS</button>
-          <div class="divider"></div>
+          <div class="card">
+            <div class="anim-wrap">
+              <video style="left: 56%; top: 50%; max-height: 110%;" class="anims" poster="assets/anim/sumo-anim-960.jpg" muted loop playsinline preload="none" data-lazy aria-hidden="true"><source media="(max-width: 1100px)" src="assets/anim/sumo-anim-960.mp4" type="video/mp4"><source src="assets/anim/sumo-anim-1280.mp4" type="video/mp4"></video>
+            </div>
+          </div>
+          <div class="tb">
+            <p class="index-label">XI</p>
+            <p class="index-label cat"></p>
+            <span class="s-title">SUMO CONTROLLER</span>
+            <button class="see-more" type="button">VIEW PROJECT</button>
+          </div>
         </div>
 
         <div class="box">
-          <span class="s-title">METAL ANODIZER</span>
-          <video style="left: 54%; top: 49%; max-width: 130%; max-height: 100%;" class="anims" poster="assets/anim/anodanim-960.jpg" muted loop playsinline preload="none" data-lazy aria-hidden="true"><source media="(max-width: 1100px)" src="assets/anim/anodanim-960.mp4" type="video/mp4"><source src="assets/anim/anodanim-1280.mp4" type="video/mp4"></video>
-          <p class="index-label">XII</p>
-          <button class="see-more" type="button">COMING SOON</button>
-          <div class="divider"></div>
+          <div class="card">
+            <div class="anim-wrap">
+              <video style="left: 54%; top: 49%; max-width: 130%; max-height: 100%;" class="anims" poster="assets/anim/anodanim-960.jpg" muted loop playsinline preload="none" data-lazy aria-hidden="true"><source media="(max-width: 1100px)" src="assets/anim/anodanim-960.mp4" type="video/mp4"><source src="assets/anim/anodanim-1280.mp4" type="video/mp4"></video>
+            </div>
+          </div>
+          <div class="tb">
+            <p class="index-label">XII</p>
+            <p class="index-label cat"></p>
+            <span class="s-title">METAL ANODIZER</span>
+            <button class="see-more" type="button">COMING SOON</button>
+          </div>
         </div>
 
       </div>
@@ -174,7 +268,8 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.10.3/gsap.min.js"></script>
   <script src="app.js?v=6"></script>
-  <script src="home.js?v=9"></script>
-  <script src="blend.js?v=6"></script>
+  <script src="home2.js?v=7"></script>
+  <script src="blend2.js?v=1"></script>
+  <script src="home4.js?v=2"></script>
 </body>
 </html>

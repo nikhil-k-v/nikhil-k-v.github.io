@@ -312,13 +312,20 @@ html body.home4.has-ring * { cursor: none !important; }
   border-radius: 50%;
   background: rgba(236, 239, 244, 0.14);
   box-shadow: 0 0 0 1px rgba(5, 18, 32, 0.45);      /* keeps it visible on light pictures */
-  transition:
-    transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1),
-    background-color 0.16s linear,
-    border-color 0.16s linear;
+  transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.16s linear;
 }
+/* pressing fills the ring in from the middle, in the ring's own colour */
+.ring-cursor i::after {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: 50%;
+  background: #eceff4;
+  transform: scale(0);
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.6, 1);     /* empties a little slower than it fills */
+}
+.ring-cursor.is-down i::after { transform: scale(1); transition: transform 0.13s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .ring-cursor.is-act i { transform: scale(1.55); background: rgba(236, 239, 244, 0.05); }
-.ring-cursor.is-down i { transform: scale(0.68); background: rgba(255, 107, 129, 0.85); border-color: #ff6b81; }
-body.is-dragging ~ .ring-cursor i,
+.ring-cursor.is-down i { transform: scale(0.82); }
 html:has(body.is-dragging) .ring-cursor i { transform: scale(1.35, 0.62); }
-@media (prefers-reduced-motion: reduce) { .ring-cursor i { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ring-cursor i, .ring-cursor i::after { transition: none !important; } }
