@@ -43,10 +43,12 @@ body.sticky-head {
   gap: 24px;
   box-sizing: border-box;
   width: 100%;
+  /* more above than below: the page's content adds its own gap underneath,
+     and with equal padding the nav sat right up against the top edge */
   padding:
-    max(14px, env(safe-area-inset-top))
+    max(clamp(20px, 3.4vh, 44px), env(safe-area-inset-top))
     max(28px, env(safe-area-inset-right))
-    12px
+    clamp(8px, 1.1vh, 14px)
     max(28px, env(safe-area-inset-left));
   background-color: var(--dark-primary);
 }
@@ -135,3 +137,16 @@ body.sticky-head {
   flex: 1 1 0;
   width: auto;
 }
+
+/* ---------- switching between these pages ----------
+   A cross-document view transition with no animation: the browser keeps the
+   old page on screen until the new one is ready to draw, instead of showing a
+   blank frame in between (the flicker). The loading screen in loader.js does
+   the visible part. Each page also waits briefly for the header's font before
+   its first frame (the small module script in its <head>), so the title and
+   tabs don't blink while Typekit's font attaches. */
+@view-transition { navigation: auto; }
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) { animation: none !important; }
+::view-transition-old(root) { display: none; }

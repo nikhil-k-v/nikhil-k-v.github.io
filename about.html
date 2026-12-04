@@ -20,12 +20,17 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="nav.css">
   <link rel="stylesheet" href="phonestyles.css">
-  <link rel="stylesheet" href="page-header.css?v=2">
+  <link rel="stylesheet" href="page-header.css?v=3">
+  <!-- holds the first frame until the header's font is usable (at most 0.4 s), so
+       the title and tabs never draw blank when coming from another nav page -->
+  <script type="module" blocking="render">
+    try { await Promise.race([document.fonts.load('600 16px montserrat', 'NIKHIL VIJAY'), new Promise(function (r) { setTimeout(r, 400); })]); } catch (e) {}
+  </script>
   <link rel="stylesheet" href="about-page.css?v=2">
 </head>
 
 <body class="about sticky-head">
-  <script src="loader.js?v=11"></script>
+  <script src="loader.js?v=12"></script>
 
   <header class="site-header">
     <h1 id="title"><a href="/index.html">NIKHIL VIJAY</a></h1>

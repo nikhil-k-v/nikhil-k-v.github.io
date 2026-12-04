@@ -576,8 +576,9 @@
 
       for (var cy = 0; cy < rows; cy++) {
         var py = (cy + 0.5) * C;
-        var ey = smoothstep(0, FALL, Math.min(py, H - py));
-        var eb = smoothstep(H * 0.05, H * 0.32, H - py);    // the page fades out well before the bottom
+        // ropts.toBottom (the live home): the page runs on down to the pane's bottom edge
+        var ey = smoothstep(0, FALL, ropts.toBottom ? py : Math.min(py, H - py));
+        var eb = ropts.toBottom ? 1 : smoothstep(H * 0.05, H * 0.32, H - py);    // otherwise it fades out well before the bottom
         var by = (cy & 3) << 2;
         for (var cx = 0; cx < cols; cx++) {
           var px = (cx + 0.5) * C;
@@ -774,7 +775,7 @@
     var stage = pane.querySelector(opts.inBox ? '.bpv-stage' : '.preview-stage');
     var link = pane.querySelector(opts.inBox ? '.bpv-open' : '.preview-open');
     var ctaEl = pane.querySelector(opts.inBox ? '.bpv-cta' : '.preview-cta');
-    var R = createRenderer(pane.querySelector(opts.inBox ? '.bpv-dither' : '.preview-dither'), stage, opts.inBox ? { side: 6 } : null);
+    var R = createRenderer(pane.querySelector(opts.inBox ? '.bpv-dither' : '.preview-dither'), stage, opts.inBox ? { side: 6, toBottom: document.body.classList.contains('home4') } : null);
 
     var PS = 0.72;          // how far the page is zoomed out in the pane
     var MIN_LOAD = opts.inBox ? 900 : 1400;    // the loading animation always gets this long

@@ -83,8 +83,17 @@ body.home4 .scrollbar .tick { display: none; }
     background-color: rgba(5, 18, 32, 0);
     transition: border-color 0.5s var(--ease-out), background-color 0.9s var(--ease-out);
   }
-  /* the open card's block sits on the preview's dots, so it gets the page colour behind it */
-  body.home4 .box.active .tb { --line: rgba(236, 239, 244, 0.42); background-color: rgba(5, 18, 32, 0.78); }
+  /* the open card's preview runs on down behind the block to the card's bottom
+     edge. Only a light tint sits between them; the text is kept readable by a
+     tight dark halo of its own (below) */
+  body.home4 .box.active .tb { --line: rgba(236, 239, 244, 0.42); background-color: rgba(5, 18, 32, 0.3); }
+  body.home4 .box.active .tb .index-label,
+  body.home4 .box.active .tb .s-title,
+  body.home4 .box.active .tb .see-more {
+    text-shadow: 0 0 2px #051220, 0 0 5px #051220, 0 0 9px #051220, 0 0 14px rgba(5, 18, 32, 0.9);
+  }
+  body.home4 .box.active .tb .index-label { color: #eceff4; }
+  body.home4 .box.active .tb .index-label.cat { color: rgba(236, 239, 244, 0.85); }
 
   body.home4 .tb .index-label {
     position: static;
@@ -157,7 +166,7 @@ body.home4 .scrollbar .tick { display: none; }
     font-weight: 500;
     letter-spacing: 0.14em;
     color: var(--light-primary);
-    background: rgba(5, 18, 32, 0.35);
+    background: rgba(5, 18, 32, 0.45);
     border: 0;
     border-left: 1px solid var(--line);
     border-radius: 0;
@@ -345,6 +354,6 @@ body.home4 .site-header { flex: 0 0 auto; }
   body.home4 .home-main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
   body.home4 .carousel { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
   /* the cards stay clear of the ruler at the bottom */
-  body.home4 .track { flex: 1 1 auto; min-height: 0; width: 100%; height: auto; margin: 0; --card-h: min(75vh, calc(100vh - 190px)); padding-bottom: 5vh; }
+  body.home4 .track { flex: 1 1 auto; min-height: 0; width: 100%; height: auto; margin: 0; --card-h: min(80vh, calc(100vh - 205px)); padding-bottom: 6vh; }
 }
 }

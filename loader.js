@@ -407,6 +407,17 @@
     if (document.hidden) location.href = url;
   }
 
+  // fetch a nav page as soon as its tab is pointed at, so the switch has less to wait for
+  var fetched = {};
+  if (!page) document.addEventListener('pointerover', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('.site-header a[href]') : null;
+    if (!a) return;
+    var u; try { u = new URL(a.href, location.href); } catch (_) { return; }
+    if (u.origin !== location.origin || !navPage(u.pathname) || navPage(u.pathname) === navPage(location.pathname) || fetched[u.pathname]) return;
+    fetched[u.pathname] = 1;
+    var l = document.createElement('link'); l.rel = 'prefetch'; l.href = u.href; document.head.appendChild(l);
+  });
+
   if (!page) document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     if (reduced || previewing) return;
