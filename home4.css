@@ -259,6 +259,11 @@ body.home4 .scrollbar .tick { display: none; }
   body.home4 .scrollbar .tick:focus-visible { outline: 1px solid rgba(236, 239, 244, 0.6); outline-offset: 1px; }
   body.home4 .scrollbar .tick.on i { height: 12px; opacity: 1; }
   body.home4 .scrollbar .tick.on span { opacity: 1; }
+
+  /* the open card's animation sits a little higher, clear of the frame's
+     top, so more of the preview under it shows */
+  body.home4 .anim-wrap { transition: transform var(--dur) var(--ease-out-2); }
+  body.home4 .box.active .anim-wrap { transform: translateY(calc(var(--card-h) * -0.045)); }
 }
 
 /* compact: the ruler is part of the column there, so make room for it */

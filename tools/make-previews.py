@@ -75,7 +75,7 @@ def still_for(video_path):
         os.makedirs(os.path.dirname(out), exist_ok=True)
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '0.3', '-i', os.path.join(ROOT, video_path),
                         '-frames:v', '1', '-vf', 'scale=min(960\\,iw):-2', '-q:v', '5', out], check=True)
-    return os.path.relpath(out, ROOT)
+    return os.path.relpath(out, ROOT).replace(os.sep, '/')
 
 MEDIA_JS = '''
 (maxH) => {
@@ -208,7 +208,7 @@ def main():
                 for m in media:
                     m['src'] = site_path(m['src'])
                     m['poster'] = versioned(site_path(m['poster']) if m['poster'] else still_for(m['src']))
-                entry[str(v['w'])] = {'img': versioned(os.path.relpath(img, ROOT)), 'w': v['w'], 'h': h, 'media': media}
+                entry[str(v['w'])] = {'img': versioned(os.path.relpath(img, ROOT).replace(os.sep, '/')), 'w': v['w'], 'h': h, 'media': media}
                 ctx.close()
                 print(name, v['w'], h, len(media), 'videos')
             manifest[href] = entry

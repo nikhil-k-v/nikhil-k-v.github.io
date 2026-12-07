@@ -49,14 +49,14 @@
 
     <!-- media straight under the meta strip -->
     <div class="pj-top">
-      <div class="cl-top">
-        <figure class="pj-tile clear" style="--ar:950/567"><img data-zoom src="../assets/web/img/cufflink-parts.png" alt="Render of the Cuff-Link with its parts labelled: three LEDs, three buttons, the ESP32-C3 dev board, IMU, speaker, Li-Po battery and Qi wireless charging receiver"></figure>
-        <figure class="pj-tile" style="--ar:1400/1128"><img data-zoom src="../assets/web/img/cufflink-product.jpg" alt="The printed blue cuff standing on a table with its battery, ESP32 board, buttons and straps, next to the ring module on its braided cable"></figure>
-      </div>
-      <div class="pj-grid row3" style="--cols:3; margin-top:0.8rem;">
-        <figure class="pj-tile" style="--ar:4/3"><video data-autoplay data-src="../assets/web/cufflink-demo.mp4" poster="../assets/web/cufflink-demo.jpg" aria-label="Playing a game on a laptop with the Cuff-Link"></video><figcaption>Playing a game with it</figcaption></figure>
-        <figure class="pj-tile" style="--ar:4/3"><img data-zoom src="../assets/web/img/cufflink-worn.jpg" alt="The cuff on a wrist with the ring on the index finger, hand resting on a desk"></figure>
+      <div class="pj-grid row3" style="--cols:3;">
         <figure class="pj-tile" style="--ar:4/3"><video data-autoplay data-src="../assets/web/cufflink-arm.mp4" poster="../assets/web/cufflink-arm.jpg" aria-label="The cuff strapped to a forearm outdoors"></video></figure>
+        <figure class="pj-tile" style="--ar:4/3"><img data-zoom src="../assets/web/img/cufflink-qi-photo.jpg" alt="The underside of the printed cuff with the copper Qi receiver coil, and the ring module on its braided cable"><figcaption>Qi receiver coil</figcaption></figure>
+        <figure class="pj-tile" style="--ar:4/3"><video data-autoplay data-src="../assets/web/cufflink-tire.mp4" poster="../assets/web/cufflink-tire.jpg" aria-label="A car tire rolling over a cross section of the printed TPU housing, which springs back"></video><figcaption>Housing cross section under a car tire</figcaption></figure>
+      </div>
+      <div class="pj-grid" style="--cols:2; margin-top:0.8rem;">
+        <figure class="pj-tile" style="--ar:4/3"><video data-autoplay data-src="../assets/web/cufflink-demo.mp4" poster="../assets/web/cufflink-demo.jpg" aria-label="Playing a game on a laptop with the Cuff-Link"></video><figcaption>Playing a game with it</figcaption></figure>
+        <figure class="pj-tile" style="--ar:4/3"><video data-autoplay data-src="../assets/web/cufflink-emg.mp4" poster="../assets/web/cufflink-emg.jpg" aria-label="The cuff on a forearm while the EMG signal plots on a laptop as the hand opens and closes"></video><figcaption>EMG signal</figcaption></figure>
       </div>
     </div>
 
@@ -85,13 +85,12 @@
       <!-- ================= DESIGN ================= -->
       <section class="ga-sec" id="design" data-open>
         <h2 class="ga-h2"><span>Design</span></h2>
-        <div class="pj-split">
-          <div>
-            <p>The housing is printed in TPU and closes with Velcro straps. An ESP32-C3 dev board sits on top next to three buttons (power, stasis and mode) and three LEDs (power/charging, activated and signal). It runs off a 3.7 V 150 mAh Li-Po battery that charges through a Qi wireless receiver.</p>
-            <p>To show the TPU design could take being run over by a car, I cut a housing in half and drove over it. The blue part in the video is that cross section.</p>
-          </div>
-          <figure class="pj-tile" style="--ar:852/480; margin:0;"><video data-autoplay data-src="../assets/web/cufflink-tire.mp4" poster="../assets/web/cufflink-tire.jpg" aria-label="A car tire rolling over a cross section of the printed TPU housing, which springs back"></video><figcaption>Housing cross section under a car tire</figcaption></figure>
+        <p>The housing is printed in TPU and closes with Velcro straps. An ESP32-C3 dev board sits on top next to three buttons (power, stasis and mode) and three LEDs (power/charging, activated and signal). It runs off a 3.7 V 150 mAh Li-Po battery that charges through a Qi wireless receiver.</p>
+        <div class="cl-top">
+          <figure class="pj-tile clear" style="--ar:950/567"><img data-zoom src="../assets/web/img/cufflink-parts.png" alt="Render of the Cuff-Link with its parts labelled: three LEDs, three buttons, the ESP32-C3 dev board, IMU, speaker, Li-Po battery and Qi wireless charging receiver"></figure>
+          <figure class="pj-tile" style="--ar:1400/1128"><img data-zoom src="../assets/web/img/cufflink-product.jpg" alt="The printed blue cuff standing on a table with its battery, ESP32 board, buttons and straps, next to the ring module on its braided cable"></figure>
         </div>
+        <p>To show the TPU design could take being run over by a car, I cut a housing in half and drove over it. The blue part in the video at the top of the page is that cross section.</p>
         <div class="pj-grid row3" style="--cols:3;">
           <figure class="pj-tile clear" style="--ar:1"><img data-zoom src="../assets/web/img/cufflink-coil.webp" alt="Render of the cuff from the charging side, with the Qi receiver coil on its mount" loading="lazy"></figure>
           <figure class="pj-tile clear" style="--ar:1"><img data-zoom src="../assets/web/img/cufflink-under.webp" alt="The housing laid flat, seen from the inside, with pockets for the LEDs and buttons" loading="lazy"></figure>
@@ -99,7 +98,7 @@
         </div>
         <p>To put it on, you loosen the cuff, place it around your wrist and tighten the straps until the EMG sensor is flush with the skin. The power button connects it over Bluetooth, and the signal LED comes on when it's selected.</p>
         <div class="pj-grid" style="--cols:2;">
-          <figure class="pj-tile" style="--ar:4/3"><img data-zoom src="../assets/web/img/cufflink-qi-photo.jpg" alt="The underside of the printed cuff with the copper Qi receiver coil, and the ring module on its braided cable" loading="lazy"><figcaption>Qi receiver coil</figcaption></figure>
+          <figure class="pj-tile" style="--ar:4/3"><img data-zoom src="../assets/web/img/cufflink-worn.jpg" alt="The cuff on a wrist with the ring on the index finger, hand resting on a desk" loading="lazy"></figure>
           <figure class="pj-tile" style="--ar:4/3"><img data-zoom src="../assets/web/img/cufflink-standing.jpg" alt="The cuff and ring worn on an arm hanging at the side" loading="lazy"></figure>
         </div>
         <p>The design changed a lot along the way. I added a ring module, reworked the Velcro and elastic for accessibility and electrode contact, moved to Bluetooth Low Energy and replaced the wiring with a flex PCB.</p>
@@ -109,12 +108,7 @@
       <!-- ================= EMG ================= -->
       <section class="ga-sec" id="emg" data-open>
         <h2 class="ga-h2"><span>EMG</span></h2>
-        <div class="pj-split">
-          <div>
-            <p>The EMG sensor is a Gravity analog EMG sensor by OYMotion. It's used for clicking, for analog pressing (a virtual touchscreen and gestures), and for dragging in CAD.</p>
-          </div>
-          <figure class="pj-tile" style="--ar:4/3; margin:0;"><video data-autoplay data-src="../assets/web/cufflink-emg.mp4" poster="../assets/web/cufflink-emg.jpg" aria-label="The cuff on a forearm while the EMG signal plots on a laptop as the hand opens and closes"></video><figcaption>EMG signal</figcaption></figure>
-        </div>
+        <p>The EMG sensor is a Gravity analog EMG sensor by OYMotion. It's used for clicking, for analog pressing (a virtual touchscreen and gestures), and for dragging in CAD.</p>
       </section>
 
 

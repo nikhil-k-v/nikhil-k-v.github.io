@@ -85,6 +85,17 @@ VIEW PROJECT), then a dither dissolve during which both pictures keep playing; t
 header animation reuses the card's video so it never restarts. The pane is drawn at 90 %
 opacity with a radial vignette (CSS mask) down to 50 % at the corners.
 
+On the live home (`home2.js`, the preview inside the open card) the picture starts at
+the page's first video (`data-preview-top="N"` on a card starts it N px lower; the 6DOF
+card uses 35) and is cut to the page's content without its side padding. A white sheet
+(the steering robot's) is darkened to a blue-grey rather than shown white, and
+`data-preview-bright="1.35"` brightens a dark page's videos (cycloid generator). The
+drifting clumps make the dots smaller and fainter instead of showing the page. Around the
+pointer a patch draws each cell as four finer dots lit by edges, so bright parts stay
+outlines instead of turning solid white; its numbers are `LENS_DEFAULTS` in `home2.js`,
+tuned by Nikhil with a local lab (`lens-lab.js`, not in the repo; `?lens` loads it if
+present). The open card's animation sits 4.5 % of the card's height higher (`home4.css`).
+
 **Re-run it whenever the top of a project page changes** (hero, meta, first section):
 
 ```

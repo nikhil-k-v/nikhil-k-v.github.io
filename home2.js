@@ -30,6 +30,63 @@
   function isSplit() { return SPLIT_MQ.matches; }
   function isCompact() { return COMPACT_MQ.matches; }
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  /* smooth value noise in two dimensions plus time, 0 to 1: for the broken
+     edge of the patch around the pointer */
+  function lensHash(x, y, z) {
+    var h = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453;
+    return h - Math.floor(h);
+  }
+  function lensNoise(x, y, z) {
+    var xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z);
+    var xf = x - xi, yf = y - yi, zf = z - zi;
+    xf = xf * xf * (3 - 2 * xf); yf = yf * yf * (3 - 2 * yf); zf = zf * zf * (3 - 2 * zf);
+    function at(zz) {
+      var a = lensHash(xi, yi, zz), b = lensHash(xi + 1, yi, zz), c = lensHash(xi, yi + 1, zz), d = lensHash(xi + 1, yi + 1, zz);
+      return (a + (b - a) * xf) + ((c + (d - c) * xf) - (a + (b - a) * xf)) * yf;
+    }
+    var p = at(zi);
+    return p + (at(zi + 1) - p) * zf;
+  }
+
+  /* the patch around the pointer: its settings (tuned by Nikhil in the lab,
+     2026-12-07). lens-lab.js (a local tool,
+     loaded only with ?lens on the address) replaces them live through
+     window.NVLens; the site itself always uses these. */
+  var LENS_DEFAULTS = {
+    lensR: 120,          // radius, px
+    lensFollow: 15,     // how fast it follows the pointer
+    lensFade: 0.6,      // s to fade in / out
+    lensAlpha: 0.76,     // how far the middle goes over to the fine dots
+    rampIn: 0.5,        // clarity starts at the edge (0.5) ...
+    rampOut: 0.89,      // ... and is full this far in (1 = at the pointer)
+    lensGrain: 0.82,    // single-cell scatter on the edge
+    clump: 0.15,        // clumpy scatter on the edge
+    clumpSize: 2.1,       // cells
+    clumpSpeed: 0.7,
+    lensWobble: 0.74,
+    lensEdge: 1.11,     // how far out the dots start to swell
+    swell: 0.6,        // how much they swell
+    outerBoost: 0.06,    // ordinary dots inside the patch, made this much larger
+    edgeGain: 6.3,      // fine dots: how strongly an edge inside a quarter lights it
+    outline: 1.6,       // ... a quarter brighter than its cell
+    carry: 1.23,        // ... the cell's own detail
+    flat: 0.34,         // ... flat brightness
+    qGamma: 0.8,
+    floor: 0.35,         // never less than the cell's own dot times this
+    contrast: 0.74,     // 0 none, 1 an S-curve
+    dotScale: 1.1,
+    dotBias: -0.15,
+    lift: 0.74,         // colour brightened where the ink is strong
+    alphaMin: 1       // weakest fine dot's opacity
+  };
+  function hoverSettings() { return window.NVLens || LENS_DEFAULTS; }
+  if (/[?&]lens\b/.test(location.search)) {
+    window.NVLensDefaults = LENS_DEFAULTS;
+    var labJs = document.createElement('script');
+    labJs.src = 'lens-lab.js';
+    document.head.appendChild(labJs);
+  }
   function maxScroll() { return Math.max(0, track.scrollWidth - track.clientWidth); }
 
   /* ------------------------------------------------------------------
@@ -344,6 +401,16 @@
     }
     var cur = makeLayer(), prev = makeLayer();
     var level = -1, tween = null, waiters = [];
+    /* a patch around the pointer. Normally the dots there are sized by
+       the picture's own brightness, up to a full cell, and take its true
+       colours, so it reads much closer to the page while staying a dither
+       (the lab's "Preview patch clarity" says how far it goes). With
+       ropts.front (a second canvas, placed in front of the card's animation)
+       nothing changes here; the patch is a copy of this canvas's own dots,
+       drawn in the front canvas. */
+    var lens = { x: 0, y: 0, tx: 0, ty: 0, cx: 0, cy: 0, s: 0, to: 0, snap: false };
+    var front = ropts.front || null, fctx = front ? front.getContext('2d') : null;
+    var lmask = document.createElement('canvas'), lmctx = lmask.getContext('2d'), lmImg = null;
     var raf = 0, running = false, last = 0, clock = 0, prevNow = 0;
 
     function smoothstep(a, b, x) {
@@ -365,6 +432,9 @@
       mask2.width = cols; mask2.height = rows;
       dImg = dctx.createImageData(dots.width, dots.height);
       mImg = mctx.createImageData(cols, rows);
+      lmask.width = cols; lmask.height = rows;
+      lmImg = lmctx.createImageData(cols, rows);
+      if (front) { front.width = canvas.width; front.height = canvas.height; }
       m2Img = m2ctx.createImageData(cols, rows);
       // cells switch from the middle outward, grainy rather than as a ring
       order = new Float32Array(cols * rows);
@@ -382,7 +452,11 @@
     /* Per-cell colour and "ink" amount. Each cell is sampled 3x3 so thin
        things (text strokes, wireframe lines) still register; detail inside
        the cell drives the dot size and flat fills (a big white sheet, a soft
-       glow) are toned down, so the page's features carry the picture. */
+       glow) are toned down, so the page's features carry the picture: the
+       bright parts come out as outlines. L.q holds the same "ink" for each
+       corner of the cell (the 2x2 samples in that corner of the 3x3; they
+       overlap in the middle), which the patch around the pointer draws as
+       four small dots. */
     var sampCv = document.createElement('canvas'), sampCtx = sampCv.getContext('2d', { willReadFrequently: true });
     function sample(L) {
       if (!L.src || !cols) { L.rgb = L.lum = null; return; }
@@ -397,8 +471,8 @@
       var d;
       try { d = t.getImageData(0, 0, sw, sh).data; } catch (_) { L.rgb = L.lum = null; return; }
       var n = cols * rows;
-      if (!L.rgb || L.rgb.length !== n * 3) { L.rgb = new Uint8ClampedArray(n * 3); L.lum = new Float32Array(n); }
-      var rgb = L.rgb, lum = L.lum;
+      if (!L.rgb || L.rgb.length !== n * 3) { L.rgb = new Uint8ClampedArray(n * 3); L.lum = new Float32Array(n); L.q = new Float32Array(n * 4); }
+      var rgb = L.rgb, lum = L.lum, quarter = L.q, ls = new Float32Array(S * S);
 
       function bright(r, g, b) {
         var y = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
@@ -415,6 +489,7 @@
               var o = row + xx * 4;
               var r = d[o], g = d[o + 1], b = d[o + 2];
               var l = bright(r, g, b);
+              ls[yy * S + xx] = l;
               sum += l;
               if (l > mx) mx = l;
               if (l < mn) mn = l;
@@ -423,13 +498,24 @@
             }
           }
           var avg = sum / (S * S);
-          var detail = Math.min(1, (mx - mn) * 2.5);
+          var detail = Math.min(1, (mx - mn) * 2.5), HQ = hoverSettings();
           // ink: brightness, pulled up toward the peak where there's detail,
           // pushed down where the cell is one flat colour
           var ink = mx * 0.9 * detail + avg * 0.12;
           ink = Math.pow(Math.min(1, ink), 0.75);
           var ci = cy * cols + cx;
           lum[ci] = ink;
+          // the quarters: an edge running through one lights it; a quarter
+          // that's all one flat colour stays dim, even inside a bright part
+          for (var qi = 0; qi < 4; qi++) {
+            var qo = (qi >> 1) * S + (qi & 1);
+            var a0 = ls[qo], a1 = ls[qo + 1], a2 = ls[qo + S], a3 = ls[qo + S + 1];
+            var qmx = Math.max(a0, a1, a2, a3), qmn = Math.min(a0, a1, a2, a3);
+            // a quarter on the cell's own edge also counts what's next to it in the cell
+            var qd = Math.min(1, (qmx - qmn) * HQ.edgeGain + Math.max(0, qmx - avg) * HQ.outline + detail * HQ.carry);
+            var qink = qmx * qd + (a0 + a1 + a2 + a3) * 0.25 * HQ.flat;
+            quarter[ci * 4 + qi] = Math.pow(Math.min(1, qink), HQ.qGamma);
+          }
           rgb[ci * 3]     = Math.min(255, (wr / wsum) * 1.12 + 20);
           rgb[ci * 3 + 1] = Math.min(255, (wg / wsum) * 1.12 + 20);
           rgb[ci * 3 + 2] = Math.min(255, (wb / wsum) * 1.12 + 20);
@@ -513,6 +599,20 @@
       if (!dImg || !cols) return;
 
       if (!REDUCED_MQ.matches) clock += SPEED * Math.min(now - prevNow, 100) / 1000;
+      // the patch fades in and out and trails the pointer
+      var HS = hoverSettings(), ldt = Math.min(now - prevNow, 100) / 1000;
+      if (lens.to) {                                 // the pane can move under a still pointer
+        var lsr = stage.getBoundingClientRect();
+        lens.tx = lens.cx - lsr.left; lens.ty = lens.cy - lsr.top;
+        if (lens.snap) { lens.x = lens.tx; lens.y = lens.ty; lens.snap = false; }
+      }
+      lens.s += (lens.to - lens.s) * (1 - Math.exp(-ldt / Math.max(0.01, HS.lensFade / 3)));
+      if (lens.s < 0.004 && !lens.to) lens.s = 0;
+      lens.x += (lens.tx - lens.x) * Math.min(1, ldt * HS.lensFollow);
+      lens.y += (lens.ty - lens.y) * Math.min(1, ldt * HS.lensFollow);
+      var lr2 = Math.pow(HS.lensR * lens.s, 2), lensOn = lr2 > 1, lensAny = false;
+      var lmD = lmImg ? lmImg.data : null;
+      if (fctx && lmD) lmD.fill(0);
       prevNow = now;
       var t = clock;
 
@@ -605,6 +705,26 @@
 
           var x0 = cx * K, y0 = cy * K;
           var block = f >= TH && e > 0.55 && r < 0.75;
+          var inLens = false, lensK = 0;
+          if (lensOn && !useOld && cm === 'content') {
+            var ldx = px - lens.x, ldy = py - lens.y;
+            var lh = (((cx * 73856093) ^ (cy * 19349663)) & 255) / 255;
+            // the edge is broken up at three scales: single cells, clumps of
+            // about three cells that slowly change, and a slow wobble
+            var cl = lensNoise(cx / HS.clumpSize, cy / HS.clumpSize, t * HS.clumpSpeed) + 0.6 * lensNoise(cx / 1.4 + 31, cy / 1.4 + 17, t * 1.3);
+            var lf = lr2 / (ldx * ldx + ldy * ldy + lr2) + (lh - 0.5) * HS.lensGrain * 0.34 +
+              (cl / 1.6 - 0.5) * HS.clump +
+              HS.lensWobble * 0.12 * Math.sin(px * 0.09 + t * 1.2) * Math.sin(py * 0.08 - t);
+            if (lf > 0.5) {
+              inLens = true;
+              // how clear: from the edge in, reaching full clarity about
+              // halfway to the pointer (lf 0.5 is the edge, 1 the pointer)
+              lensK = smoothstep(HS.rampIn, Math.max(HS.rampIn + 0.01, HS.rampOut), lf);
+              if (fctx) { lmD[ci * 4 + 3] = 255; lensAny = true; }
+            } else {
+              f += smoothstep(0.499 - 0.34 * HS.lensEdge, 0.5, lf) * HS.swell;      // dots swell toward the patch
+            }
+          }
           var q = f / TH; q = q < 0 ? 0 : q > 1 ? 1 : q;
           var bayer = BAYER4[by | (cx & 3)];
 
@@ -621,11 +741,9 @@
             continue;
           }
 
-          if (block && cm === 'content') {
-            var ba = e > 0.85 ? 1 : e > 0.7 ? 0.72 : 0.45;
-            (useOld ? m2 : m)[ci * 4 + 3] = 255 * ba * cvis;
-            continue;
-          }
+          // the drifting patches don't show the page itself: inside one the
+          // dots are smaller and fainter. dim: how far inside this cell is (0 to 1)
+          var dim = (cm === 'content' && !inLens && r < 0.95) ? smoothstep(TH * 0.8, TH * 1.04, f) * smoothstep(0.3, 0.6, e) : 0;
 
           var L, r, g, bl;
           if (cm === 'content') {
@@ -639,12 +757,46 @@
           // size follows the field first (clumps → empty), brightness second
           // the page's brightness sets the dot size everywhere, so it stays
           // readable; blobs swell the dots (and add faint texture in the dark)
-          var size = L * (0.62 + 0.5 * q) + 0.1 * q - 0.03;
+          var qd = q * (1 - dim);
+          var size = (L * (0.62 + 0.5 * qd) + 0.1 * qd - 0.03) * (1 - 0.5 * dim);
+          var sMax = K - 1;
+          if (inLens && !fctx) {
+            /* around the pointer the picture isn't shown as it is (the arm
+               would just be white): the same outline look as the rest of the
+               preview, at twice the resolution and with more contrast. Each
+               quarter of the cell gets its own dot, sized by its own "ink",
+               so edges come out as fine bright lines and flat areas, bright
+               or dark, stay dim. Cells near the edge of the patch go over to
+               this at random, so the edge is scattered. */
+            var clear = HS.lensAlpha * lensK;
+            var hq = ((((cx * 2654435761) ^ (cy * 40503)) >>> 0) % 997) / 997;
+            var Q = useOld ? old.q : cur.q;
+            if (Q && hq < clear * 1.25) {
+              var la = Math.min(1, e * 1.3) * cvis, qb = ci * 4;
+              // a touch brighter in colour where the ink is strong
+              for (var qi2 = 0; qi2 < 4; qi2++) {
+                // never emptier than the cell's own dot outside the patch, so
+                // the faint texture between the outlines stays
+                var qv = Math.max(Q[qb + qi2], L * HS.floor);
+                qv += (qv * qv * (3 - 2 * qv) - qv) * HS.contrast;      // more contrast
+                var qs = Math.floor(qv * HS.dotScale + BAYER4[((cy * 2 + (qi2 >> 1)) & 3) << 2 | ((cx * 2 + (qi2 & 1)) & 3)] * 0.9 + HS.dotBias);
+                if (qs <= 0) continue;
+                if (qs > 2) qs = 2;
+                var lift = 1 + HS.lift * qv;
+                write(d, DW, x0 + (qi2 & 1) * 2, y0 + (qi2 >> 1) * 2, qs,
+                  Math.min(255, r * lift), Math.min(255, g * lift), Math.min(255, bl * lift),
+                  255 * la * (HS.alphaMin + (1 - HS.alphaMin) * qv));
+              }
+              continue;
+            }
+            // the cells not yet over: the usual dot, a little stronger
+            size *= 1 + HS.outerBoost * clear;
+          }
           var s = Math.floor(size * (K - 1) + bayer);
           if (s <= 0) continue;
-          if (s > K - 1) s = K - 1;
+          if (s > sMax) s = sMax;
 
-          var a = (0.55 + 0.45 * q) * Math.min(1, e * 1.3) * cvis;
+          var a = (0.55 + 0.45 * q) * (1 - 0.5 * dim) * Math.min(1, e * 1.3) * cvis;
           a = Math.ceil(a * 4) / 4;                   // stepped, like the paper edges
           if (a <= 0) continue;
 
@@ -686,6 +838,19 @@
 
       dctx.putImageData(dImg, 0, 0);
       ctx.drawImage(dots, 0, 0, gw, gh);
+
+      if (fctx) {                                    // the patch, in front
+        fctx.globalCompositeOperation = 'source-over';
+        fctx.clearRect(0, 0, front.width, front.height);
+        if (lensAny) {
+          lmctx.putImageData(lmImg, 0, 0);
+          fctx.imageSmoothingEnabled = false;
+          fctx.drawImage(lmask, 0, 0, gw, gh);
+          fctx.globalCompositeOperation = 'source-in';
+          fctx.drawImage(canvas, 0, 0);              // the dithered picture just drawn
+          fctx.globalCompositeOperation = 'source-over';
+        }
+      }
     }
 
     function loop(now) {
@@ -746,6 +911,11 @@
 
     return {
       setBusy: function (b) { busy = !!b; },
+      setLens: function (clientX, clientY, on) {     // where the pointer is, in window coordinates
+        if (on) { lens.cx = clientX; lens.cy = clientY; if (lens.s < 0.02 && !lens.to) lens.snap = true; }
+        lens.to = on ? 1 : 0;
+        kick();
+      },
       setLive: setLive,
       setSource: setSource, crossTo: crossTo, cover: cover, reveal: reveal, hold: hold,
       start: start, stop: stop, resize: resize,
@@ -776,6 +946,16 @@
     var link = pane.querySelector(opts.inBox ? '.bpv-open' : '.preview-open');
     var ctaEl = pane.querySelector(opts.inBox ? '.bpv-cta' : '.preview-cta');
     var R = createRenderer(pane.querySelector(opts.inBox ? '.bpv-dither' : '.preview-dither'), stage, opts.inBox ? { side: 6, toBottom: document.body.classList.contains('home4') } : null);
+
+    /* the patch follows the pointer while it's over the pane (tracked on
+       the window, so the title and button lying over the pane don't interrupt it) */
+    window.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch' || !pane.isConnected) return;
+      var pr = pane.getBoundingClientRect();
+      var inside = pr.width > 0 && e.clientX >= pr.left && e.clientX <= pr.right && e.clientY >= pr.top && e.clientY <= pr.bottom;
+      R.setLens(e.clientX, e.clientY, inside);
+    });
+    document.documentElement.addEventListener('pointerleave', function () { R.setLens(0, 0, false); });
 
     var PS = 0.72;          // how far the page is zoomed out in the pane
     var MIN_LOAD = opts.inBox ? 900 : 1400;    // the loading animation always gets this long
@@ -902,17 +1082,118 @@
       return { x: (v.w - w) / 2, w: w };
     }
 
-    /* the picture, cut to the pane's shape (page width across, from the top) */
+    /* how far down the render the preview starts (page px): at the page's
+       first video, a little above it, so section headings and the like
+       above the main media are skipped. Pages without videos start at the
+       top. data-preview-top on a card starts its preview that much further
+       down. */
+    function contentTop(v) {
+      var ys = (v.media || []).map(function (m) { return m.r[1]; });
+      if (!ys.length) return v.shift || 0;
+      var first = Math.min.apply(null, ys);
+      // a first video that's far down the page isn't the page's main media:
+      // the pictures above it are, so start at the top
+      return (first > v.w * 0.6 ? 0 : Math.max(0, first - 8)) + (v.shift || 0);
+    }
+
+    /* a page drawn on a white sheet (the steering robot's) keeps the sheet,
+       but darker: the near-white that reaches the picture's edges is found
+       working inward from the edges (whites enclosed inside photos are left
+       alone), widened by a few px to take in the soft edges of the ink, and
+       every grey pixel in it is darkened by the same factor. White becomes
+       a dark blue-grey, black ink stays black, and coloured media isn't
+       touched (videos are painted over it afterwards). */
+    var SHEET = [0.36, 0.4, 0.47];       // what's left of red, green and blue
+    function dimSheet(x, w, h) {
+      var im;
+      try { im = x.getImageData(0, 0, w, h); } catch (_) { return; }
+      var d = im.data, seen = new Uint8Array(w * h), stack = [];
+      function white(i) {
+        var o = i * 4, r = d[o], g = d[o + 1], b = d[o + 2];
+        return r > 226 && g > 226 && b > 226 && Math.max(r, g, b) - Math.min(r, g, b) < 16;
+      }
+      function seed(i) { if (!seen[i] && white(i)) { seen[i] = 1; stack.push(i); } }
+      var edge = Math.max(2, Math.round(w * 0.02)), X, Y, i, o;
+      for (Y = 0; Y < h; Y++) for (X = 0; X < edge; X++) { seed(Y * w + X); seed(Y * w + w - 1 - X); }
+      for (X = 0; X < w; X++) { seed(X); seed((h - 1) * w + X); }
+      if (!stack.length) return;
+      while (stack.length) {
+        i = stack.pop(); var px = i % w;
+        if (px > 0) seed(i - 1);
+        if (px < w - 1) seed(i + 1);
+        if (i >= w) seed(i - w);
+        if (i < w * (h - 1)) seed(i + w);
+      }
+      // widen by 4 px (a pass across, then a pass down)
+      var GROW = 4, wide = new Uint8Array(w * h), run;
+      for (Y = 0; Y < h; Y++) {
+        run = 0;
+        for (X = 0; X < w; X++) { i = Y * w + X; if (seen[i]) run = GROW + 1; if (run > 0) { wide[i] = 1; run--; } }
+        run = 0;
+        for (X = w - 1; X >= 0; X--) { i = Y * w + X; if (seen[i]) run = GROW + 1; if (run > 0) { wide[i] = 1; run--; } }
+      }
+      for (X = 0; X < w; X++) {
+        run = 0;
+        for (Y = 0; Y < h; Y++) { i = Y * w + X; if (wide[i]) run = GROW + 1; if (run > 0) { seen[i] = 1; run--; } }
+        run = 0;
+        for (Y = h - 1; Y >= 0; Y--) { i = Y * w + X; if (wide[i]) run = GROW + 1; if (run > 0) { seen[i] = 1; run--; } }
+      }
+      for (i = 0; i < w * h; i++) {
+        if (!seen[i]) continue;
+        o = i * 4;
+        var r = d[o], g = d[o + 1], b = d[o + 2];
+        if (Math.max(r, g, b) - Math.min(r, g, b) > 28) continue;      // coloured: not sheet or ink
+        d[o] = r * SHEET[0]; d[o + 1] = g * SHEET[1]; d[o + 2] = b * SHEET[2];
+      }
+      x.putImageData(im, 0, 0);
+    }
+
+    /* how much plain page colour there is down each side of the picture
+       (picture px), the same on both sides: the page's own side padding. The
+       videos' places are blank in the picture, so they're counted from the list. */
+    function sideMargin(x, w, h, v, top, s, ox) {
+      var im, lo = w, hi = -1, X, Y;
+      try { im = x.getImageData(0, 0, w, h); } catch (_) { return 0; }
+      var d = im.data, hits = new Uint16Array(w);
+      for (Y = 0; Y < h; Y++) {
+        for (X = 0; X < w; X++) {
+          var o = (Y * w + X) * 4;
+          if (Math.abs(d[o] - 5) + Math.abs(d[o + 1] - 18) + Math.abs(d[o + 2] - 32) > 40) hits[X]++;
+        }
+      }
+      for (X = 0; X < w; X++) if (hits[X] > 3) { if (X < lo) lo = X; hi = X; }
+      (v.media || []).forEach(function (m) {
+        if ((m.r[1] - top) * s >= h) return;
+        lo = Math.min(lo, Math.max(0, Math.floor((m.r[0] - ox) * s)));
+        hi = Math.max(hi, Math.min(w, Math.ceil((m.r[0] - ox + m.r[2]) * s)) - 1);
+      });
+      if (hi < lo) return 0;
+      return clamp(Math.min(lo, w - 1 - hi), 0, Math.round(w * 0.12));
+    }
+
+    /* the picture, cut to the pane's shape: from contentTop down and, across,
+       only the page's content without its side padding, so the content
+       reaches the pane's sides. A white sheet under the page is darkened.
+       Leaves what it cut on v (x0 and cw, page px) for the videos painted
+       over it. */
     function crop(img, v) {
-      var c = document.createElement('canvas');
-      var view = viewOf(v), s = img.naturalWidth / v.w;
-      var cw = Math.round(view.w * s);
-      var ch = Math.round(cw * (stage.clientHeight || 1) / (stage.clientWidth || 1));
-      c.width = cw; c.height = ch;
-      var x = c.getContext('2d');
+      var view = viewOf(v), s = img.naturalWidth / v.w, top = contentTop(v);
+      var aspect = (stage.clientHeight || 1) / (stage.clientWidth || 1);
+      var fw = Math.round(view.w * s), fh = Math.round(fw * aspect);
+      var full = document.createElement('canvas');
+      full.width = fw; full.height = fh;
+      var x = full.getContext('2d', { willReadFrequently: true });
       x.fillStyle = '#051220';
-      x.fillRect(0, 0, cw, ch);
-      x.drawImage(img, -Math.round(view.x * s), 0);
+      x.fillRect(0, 0, fw, fh);
+      x.drawImage(img, -Math.round(view.x * s), -Math.round(top * s));
+      dimSheet(x, fw, fh);
+      var mg = sideMargin(x, fw, fh, v, top, s, view.x);
+      v.x0 = view.x + mg / s;
+      v.cw = view.w - 2 * mg / s;
+      if (!mg) return full;
+      var c = document.createElement('canvas');
+      c.width = fw - 2 * mg; c.height = Math.round(c.width * aspect);
+      c.getContext('2d').drawImage(full, -mg, 0);
       return c;
     }
 
@@ -933,10 +1214,11 @@
       var cardKey = cardVid ? animKey(cardVid.currentSrc || cardVid.getAttribute('src')) : null;
       // only the media that's actually inside the pane, and the small phone
       // copies of the clips (the pane shows them a few hundred px wide)
-      var view = viewOf(v);
+      var view = v.cw ? { x: v.x0, w: v.cw } : viewOf(v);      // see crop()
+      var top = contentTop(v);
       var shownH = view.w * (stage.clientHeight || 1) / (stage.clientWidth || 1);
       var small = (stage.clientWidth || 0) < 700;
-      var items = (v.media || []).filter(function (m) { return m.r[1] < shownH; }).map(function (m) {
+      var items = (v.media || []).filter(function (m) { return m.r[1] - top < shownH; }).map(function (m) {
         var same = cardKey && animKey(m.src) === cardKey;
         var src = small ? m.src.replace(/^assets\/web\/([^/]+\.mp4)$/, 'assets/web/sm/$1') : m.src;
         var it = { m: m, vid: same ? cardVid : makeVideo(src), still: null };
@@ -950,7 +1232,7 @@
           if (it.vid.readyState >= 2 && it.vid.videoWidth) { el = it.vid; nw = el.videoWidth; nh = el.videoHeight; }
           else if (it.still) { el = it.still; nw = el.naturalWidth; nh = el.naturalHeight; }
           if (!el || !nw || !nh) continue;
-          var dx = m.r[0] - ox, dy = m.r[1], dw = m.r[2], dh = m.r[3];
+          var dx = m.r[0] - ox, dy = m.r[1] - top, dw = m.r[2], dh = m.r[3];
           var sx = 0, sy = 0, sw = nw, sh = nh, sc;
           if (m.fit === 'cover') {
             sc = Math.max(dw / nw, dh / nh); sw = dw / sc; sh = dh / sc; sx = (nw - sw) / 2; sy = (nh - sh) / 2;
@@ -959,10 +1241,12 @@
           }
           ctx.save();
           ctx.beginPath();
-          ctx.rect((m.clip[0] - ox) * k, m.clip[1] * k, m.clip[2] * k, m.clip[3] * k);
+          ctx.rect((m.clip[0] - ox) * k, (m.clip[1] - top) * k, m.clip[2] * k, m.clip[3] * k);
           ctx.clip();
           ctx.globalAlpha = Math.min(1, m.op);
-          if (m.filter && m.filter !== 'none') ctx.filter = m.filter;
+          // data-preview-bright on a card: for a page whose videos are dark
+          var flt = (m.filter && m.filter !== 'none' ? m.filter + ' ' : '') + (v.bright && v.bright !== 1 ? 'brightness(' + v.bright + ')' : '');
+          if (flt) ctx.filter = flt;
           ctx.globalCompositeOperation = BLENDS[m.blend] ? m.blend : 'source-over';
           try { ctx.drawImage(el, sx, sy, sw, sh, dx * k, dy * k, dw * k, dh * k); } catch (_) {}
           ctx.restore();
@@ -1024,6 +1308,8 @@
         var entry = manifest && manifest[p.href];
         if (!entry) throw new Error('no preview');
         var v = pickVariant(entry);
+        v.shift = parseFloat(box.getAttribute('data-preview-top')) || 0;
+        v.bright = parseFloat(box.getAttribute('data-preview-bright')) || 1;
         return loadImage(v.img).then(function (img) {
           if (my !== token) return;
           var base = crop(img, v);
